@@ -5,12 +5,8 @@ import {
   Plus,
   Minus,
   ShoppingBag,
-  User,
-  MapPin,
-  FileText,
   AlertCircle,
   ArrowRight,
-  Info,
   Coffee,
   Trees,
   Building2,
@@ -19,7 +15,7 @@ import {
   QrCode,
 } from 'lucide-react';
 import { useOrder } from '../hooks/useOrder';
-import { formatRupiah, SEATING_AREAS } from '../utils/formatters';
+import { formatRupiah, formatLocationDisplay, SEATING_AREAS } from '../utils/formatters';
 import { unlockAudioContext } from '../utils/bellSound';
 import '../styles/cart-drawer.css';
 
@@ -105,132 +101,144 @@ export const CartDrawer = ({ isOpen, onClose, onProceedToCheckout }) => {
   };
 
   return (
-    <div className="drawer-overlay" onClick={onClose} role="dialog" aria-modal="true">
+    <div className="drawer-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
       <div className="drawer-container" onClick={(e) => e.stopPropagation()}>
-        {/* Pull bar */}
-        <div className="drawer-pull-bar-wrap">
-          <div className="drawer-pull-bar"></div>
+        {/* Pegangan kecil di tengah atas */}
+        <div className="drawer-pull-bar-wrap" aria-hidden="true">
+          <div className="drawer-pull-bar" />
         </div>
 
-        {/* Drawer Header */}
+        {/* Header: Judul Caprasimo, chip meja (.navbar-pill-btn), tombol tutup 44px */}
         <div className="drawer-header">
           <div className="drawer-header-left">
-            <h2 className="drawer-header-title">Keranjang Pesanan</h2>
-            {cartItems.length > 0 && (
-              <span className="drawer-items-count-badge">{totalItemsCount} Item</span>
-            )}
+            <h2 id="cart-drawer-title" className="drawer-header-title">Keranjang Pesanan</h2>
           </div>
 
           <div className="drawer-header-right">
-            {cartItems.length > 0 && (
-              <button
-                type="button"
-                className="btn-clear-cart"
-                onClick={handleClear}
-                title="Kosongkan Keranjang"
-              >
-                Kosongkan
-              </button>
-            )}
+            <span className="navbar-pill-btn drawer-table-chip">
+              Meja {formatLocationDisplay(tableNumber)}
+            </span>
             <button
               type="button"
               className="drawer-close-btn"
               onClick={onClose}
-              aria-label="Tutup Keranjang"
+              aria-label="Tutup keranjang"
             >
               <X size={18} />
             </button>
           </div>
         </div>
 
-        {/* Drawer Scrollable Content */}
+        {/* Body Nota */}
         <div className="drawer-scroll-body">
           {cartItems.length === 0 ? (
             <div className="cart-drawer-empty">
-              <div className="cart-drawer-empty-icon">
-                <ShoppingBag size={28} />
+              <div className="cart-drawer-empty-icon" aria-hidden="true">
+                <ShoppingBag size={26} />
               </div>
-              <h3 className="cart-drawer-empty-title">Keranjang Anda Masih Kosong</h3>
+              <h3 className="cart-drawer-empty-title">Keranjang masih kosong nih</h3>
               <p className="cart-drawer-empty-desc">
-                Yuk pilih menu kopi, minuman segar, atau makanan favoritmu dari katalog!
+                Yuk pilih kopi hangat, camilan, atau gabin eskrim dulu dari daftar menu.
               </p>
-              <button type="button" className="btn-primary" onClick={onClose}>
-                Lihat Menu
+              <button type="button" className="btn-hero-primary" onClick={onClose}>
+                <span>Lihat menu</span>
               </button>
             </div>
           ) : (
             <>
-              {/* Section 1: Selected Items */}
-              <section aria-label="Daftar Menu yang Dipilih">
-                <h3 className="drawer-section-title">
-                  <ShoppingBag size={15} className="drawer-section-title-icon" />
-                  Menu yang Dipilih
-                </h3>
-                <div className="cart-items-list">
-                  {cartItems.map((item) => (
-                    <div key={item.menuId} className="cart-item-card">
-                      <div className="cart-item-details">
-                        <span className="cart-item-name">{item.name}</span>
-                        <span className="cart-item-unit-price">{formatRupiah(item.price)}</span>
-                        <span className="cart-item-subtotal">{formatRupiah(item.subtotal)}</span>
-                      </div>
+              {/* Section 1: Daftar Pesanan (Tanpa gambar, dotted leader) */}
+              <section aria-label="Daftar Pesanan">
+                <div className="drawer-section-header">
+                  <h3 className="drawer-section-title">Daftar pesanan</h3>
+                  <button
+                    type="button"
+                    className="btn-clear-cart"
+                    onClick={handleClear}
+                    title="Kosongkan Keranjang"
+                  >
+                    Kosongkan
+                  </button>
+                </div>
 
-                      <div className="cart-item-controls">
-                        <div className="cart-stepper">
-                          <button
-                            type="button"
-                            className="cart-stepper-btn"
-                            onClick={() => updateQty(item.menuId, item.quantity - 1)}
-                            aria-label={`Kurangi kuantitas ${item.name}`}
-                          >
-                            <Minus size={12} />
-                          </button>
-                          <span className="cart-stepper-qty">{item.quantity}</span>
-                          <button
-                            type="button"
-                            className="cart-stepper-btn"
-                            onClick={() => updateQty(item.menuId, item.quantity + 1)}
-                            disabled={item.quantity >= item.maxStock}
-                            aria-label={`Tambah kuantitas ${item.name}`}
-                          >
-                            <Plus size={12} />
-                          </button>
+                <div className="cart-items-list">
+                  {cartItems.map((item) => {
+                    const isAtStockLimit = item.quantity >= item.maxStock;
+                    return (
+                      <div key={item.menuId} className="cart-item-card">
+                        {/* Baris atas: nama ........ harga satuan */}
+                        <div className="cart-item-leader-row">
+                          <span className="cart-item-name">{item.name}</span>
+                          <span className="cart-item-dots" aria-hidden="true" />
+                          <span className="cart-item-unit-price">{formatRupiah(item.price)}</span>
                         </div>
 
-                        <button
-                          type="button"
-                          className="btn-remove-item"
-                          onClick={() => removeFromCart(item.menuId)}
-                          aria-label={`Hapus ${item.name} dari keranjang`}
-                          title="Hapus menu"
-                        >
-                          <Trash2 size={16} />
-                        </button>
+                        {/* Baris bawah: stepper - qty + & hapus di kiri, subtotal miring di kanan */}
+                        <div className="cart-item-bottom-row">
+                          <div className="cart-item-controls">
+                            <div className="cart-stepper" role="group" aria-label={`Jumlah ${item.name}`}>
+                              <button
+                                type="button"
+                                className="cart-stepper-btn"
+                                onClick={() => updateQty(item.menuId, item.quantity - 1)}
+                                aria-label={`Kurangi kuantitas ${item.name}`}
+                              >
+                                <Minus size={13} />
+                              </button>
+                              <span className="cart-stepper-qty">{item.quantity}</span>
+                              <button
+                                type="button"
+                                className="cart-stepper-btn"
+                                onClick={() => updateQty(item.menuId, item.quantity + 1)}
+                                disabled={isAtStockLimit}
+                                aria-label={`Tambah kuantitas ${item.name}`}
+                              >
+                                <Plus size={13} />
+                              </button>
+                            </div>
+
+                            <button
+                              type="button"
+                              className="btn-remove-item"
+                              onClick={() => removeFromCart(item.menuId)}
+                              aria-label={`Hapus ${item.name} dari keranjang`}
+                              title="Hapus menu"
+                            >
+                              <Trash2 size={15} />
+                            </button>
+
+                            {isAtStockLimit && (
+                              <span className="cart-stock-limit-note">Maks. {item.maxStock}</span>
+                            )}
+                          </div>
+
+                          <span className="price-label cart-item-subtotal-tag">
+                            {formatRupiah(item.subtotal)}
+                          </span>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </section>
 
-              {/* Section 2: Checkout Identity Form */}
+              {/* Section 2: Data Pemesan */}
               <form id="checkout-form" onSubmit={handleSubmit} className="checkout-form-container">
                 <h3 className="drawer-section-title drawer-section-title-identity">
-                  <User size={15} className="drawer-section-title-icon" />
-                  Informasi Pemesan
+                  Data pemesan
                 </h3>
 
                 {/* Input Nama Pemesan */}
                 <div className="form-group">
                   <div className="form-label-row">
                     <label htmlFor="customer-name-input" className="form-label">
-                      Nama Pemesan <span className="required-star">*</span>
+                      Nama pemesan <span className="required-star">*</span>
                     </label>
                   </div>
                   <input
                     id="customer-name-input"
                     type="text"
                     className={`form-input ${touched.name && !isNameValid ? 'input-error' : ''}`}
-                    placeholder="Masukkan nama Anda (misal: Budi)"
+                    placeholder="Tulis namamu (mis. Budi)"
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     onBlur={() => setTouched((prev) => ({ ...prev, name: true }))}
@@ -245,13 +253,13 @@ export const CartDrawer = ({ isOpen, onClose, onProceedToCheckout }) => {
                   )}
                 </div>
 
-                {/* Pilihan Lokasi Duduk (Model A: 3 Pilihan Murni) */}
+                {/* Pilihan Lokasi Duduk */}
                 <div className="form-group">
                   <div className="form-label-row">
                     <label className="form-label">
-                      Lokasi Duduk <span className="required-star">*</span>
+                      Area duduk <span className="required-star">*</span>
                     </label>
-                    <span className="table-badge-tip">Pilih area Anda</span>
+                    <span className="table-badge-tip">Pilih tempatmu</span>
                   </div>
 
                   <div className="seating-selector-grid">
@@ -266,16 +274,16 @@ export const CartDrawer = ({ isOpen, onClose, onProceedToCheckout }) => {
                           aria-pressed={isSelected}
                         >
                           <div className="seating-choice-icon-wrap">
-                            {area.id === 'indoor' && <Coffee size={18} />}
-                            {area.id === 'outdoor' && <Trees size={18} />}
-                            {area.id === 'lt2' && <Building2 size={18} />}
+                            {area.id === 'indoor' && <Coffee size={17} />}
+                            {area.id === 'outdoor' && <Trees size={17} />}
+                            {area.id === 'lt2' && <Building2 size={17} />}
                           </div>
                           <div className="seating-choice-text">
                             <strong className="seating-choice-title">{area.label}</strong>
                             <span className="seating-choice-desc">{area.desc}</span>
                           </div>
                           {isSelected && (
-                            <div className="seating-choice-check">
+                            <div className="seating-choice-check" aria-hidden="true">
                               <Check size={12} strokeWidth={3} />
                             </div>
                           )}
@@ -292,13 +300,13 @@ export const CartDrawer = ({ isOpen, onClose, onProceedToCheckout }) => {
                   )}
                 </div>
 
-                {/* Pilihan Metode Pembayaran: QRIS atau Tunai */}
+                {/* Pilihan Cara Bayar: QRIS atau Tunai */}
                 <div className="form-group">
                   <div className="form-label-row">
                     <label className="form-label">
-                      Metode Pembayaran <span className="required-star">*</span>
+                      Cara bayar <span className="required-star">*</span>
                     </label>
-                    <span className="table-badge-tip">Pilih cara bayar</span>
+                    <span className="table-badge-tip">Pilih salah satu</span>
                   </div>
 
                   <div className="payment-selector-grid">
@@ -309,14 +317,14 @@ export const CartDrawer = ({ isOpen, onClose, onProceedToCheckout }) => {
                       aria-pressed={paymentMethod === 'qris'}
                     >
                       <div className="payment-choice-icon-wrap">
-                        <QrCode size={18} />
+                        <QrCode size={17} />
                       </div>
                       <div className="payment-choice-text">
                         <strong className="payment-choice-title">QRIS</strong>
-                        <span className="payment-choice-desc">Scan barcode di HP</span>
+                        <span className="payment-choice-desc">Scan QR dari HP</span>
                       </div>
                       {paymentMethod === 'qris' && (
-                        <div className="payment-choice-check">
+                        <div className="payment-choice-check" aria-hidden="true">
                           <Check size={12} strokeWidth={3} />
                         </div>
                       )}
@@ -329,14 +337,14 @@ export const CartDrawer = ({ isOpen, onClose, onProceedToCheckout }) => {
                       aria-pressed={paymentMethod === 'cash'}
                     >
                       <div className="payment-choice-icon-wrap">
-                        <Banknote size={18} />
+                        <Banknote size={17} />
                       </div>
                       <div className="payment-choice-text">
-                        <strong className="payment-choice-title">Tunai (Cash)</strong>
-                        <span className="payment-choice-desc">Bayar di meja kasir</span>
+                        <strong className="payment-choice-title">Tunai</strong>
+                        <span className="payment-choice-desc">Bayar langsung di kasir</span>
                       </div>
                       {paymentMethod === 'cash' && (
-                        <div className="payment-choice-check">
+                        <div className="payment-choice-check" aria-hidden="true">
                           <Check size={12} strokeWidth={3} />
                         </div>
                       )}
@@ -344,18 +352,18 @@ export const CartDrawer = ({ isOpen, onClose, onProceedToCheckout }) => {
                   </div>
                 </div>
 
-                {/* Textarea Catatan Tambahan */}
+                {/* Catatan Tambahan */}
                 <div className="form-group">
                   <div className="form-label-row">
                     <label htmlFor="order-notes-input" className="form-label">
-                      Catatan Tambahan
+                      Catatan
                     </label>
                     <span className="form-optional-tag">Opsional</span>
                   </div>
                   <textarea
                     id="order-notes-input"
                     className="form-textarea"
-                    placeholder="Contoh: Kopi gula aren less sugar, sambal dipisah..."
+                    placeholder="Mis. gula aren kurangi manis, topping untuk eskrim coklat..."
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     rows={2}
@@ -363,46 +371,38 @@ export const CartDrawer = ({ isOpen, onClose, onProceedToCheckout }) => {
                 </div>
               </form>
 
-              {/* Section 3: Bill Breakdown */}
-              <section className="bill-summary-box" aria-label="Rincian Pembayaran">
-                <div className="bill-row">
-                  <span>Subtotal ({totalItemsCount} Menu)</span>
-                  <strong>{formatRupiah(grandTotalPrice)}</strong>
-                </div>
-                <div className="bill-row">
-                  <span>Pajak & Layanan</span>
-                  <span>Termasuk</span>
-                </div>
-                <div className="bill-row total-row">
-                  <span>Total Pembayaran</span>
-                  <span>{formatRupiah(grandTotalPrice)}</span>
-                </div>
-                <div className="bill-info-notice">
-                  <Info size={14} flexShrink={0} />
-                  <span>
+              {/* Pemisah Tepi Sobekan Bergerigi + Total Nota */}
+              <div className="drawer-total-receipt-block">
+                <div className="drawer-tear-edge" aria-hidden="true" />
+                <section className="bill-summary-box" aria-label="Rincian Pembayaran">
+                  <div className="bill-row total-row">
+                    <span className="bill-total-label">Total ({totalItemsCount} item)</span>
+                    <span className="bill-total-value">{formatRupiah(grandTotalPrice)}</span>
+                  </div>
+                  <p className="bill-info-notice">
                     {paymentMethod === 'qris'
-                      ? 'Barcode QRIS & petunjuk pencantuman kode pesanan akan muncul di tiket.'
-                      : 'Setelah memesan, silakan langsung menuju kasir untuk melakukan pembayaran tunai.'}
-                  </span>
-                </div>
-              </section>
+                      ? 'Kode QRIS dan nomor tiket muncul setelah pesanan dikirim.'
+                      : 'Setelah kirim, tunjukkan tiket pesanan ke kasir untuk bayar tunai.'}
+                  </p>
+                </section>
+              </div>
             </>
           )}
         </div>
 
-        {/* Drawer Sticky Footer Checkout CTA */}
+        {/* Sticky Footer CTA: Biru Enamel, Pill, Lebar Penuh */}
         {cartItems.length > 0 && (
           <div className="drawer-footer">
             <button
               type="submit"
               form="checkout-form"
-              className="btn-checkout-submit"
+              className="btn-hero-primary btn-checkout-submit"
               disabled={!canSubmit}
-              aria-label="Pesan Sekarang dan Lanjut ke Pembayaran"
+              aria-label="Kirim pesanan dan lihat tiket"
             >
               <div className="checkout-btn-left">
                 <ShoppingBag size={18} />
-                <span>Pesan Sekarang</span>
+                <span>Kirim pesanan</span>
               </div>
               <div className="checkout-btn-right">
                 <span>{formatRupiah(grandTotalPrice)}</span>
