@@ -2,7 +2,7 @@
    Active Order Tracker & Modal Styles — Blue'sukan Kopi (Anti-Slop Vintage)
    ========================================================================== */
 
-/* ─── 1. Active Order Floating Bar (Vintage Riverside Warung) ───────────── */
+/* ─── 1. Active Order Floating Bar (Sama tinggi, radius, bayangan FloatingCartBar) ─ */
 .active-order-floating-bar {
   width: 100%;
   box-sizing: border-box;
@@ -12,13 +12,13 @@
   background-color: var(--paper);
   color: var(--ink);
   border: 1.5px solid var(--ink);
-  border-radius: var(--radius-card, 1.2rem);
-  padding: 10px 14px;
+  border-radius: 1.4rem;
+  padding: 12px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  box-shadow: 0 4px 16px rgba(58, 36, 24, 0.1);
+  box-shadow: 0 8px 24px rgba(58, 36, 24, 0.2);
   box-sizing: border-box;
   font-family: var(--f-body);
 }
@@ -26,22 +26,29 @@
 .tracker-left-group {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
   flex: 1;
+  cursor: pointer;
+  border-radius: 0.8rem;
+}
+
+.tracker-left-group:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
 }
 
 .tracker-icon-badge {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-pill);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   background-color: var(--soft);
   color: var(--ink);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 1px solid rgba(58, 36, 24, 0.15);
+  border: 1px solid rgba(58, 36, 24, 0.14);
 }
 
 .tracker-icon-badge.processing {
@@ -80,17 +87,35 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--muted);
 }
 
+.tracker-status-pill.waiting,
+.tracker-status-pill.waiting-qris {
+  color: var(--ink);
+}
+
+.tracker-status-pill.processing {
+  color: var(--blue);
+}
+
+.tracker-status-pill.completed {
+  color: var(--ok);
+}
+
+.tracker-status-pill.cancelled {
+  color: var(--red);
+}
+
 .tracker-pulse-dot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background-color: currentColor;
   display: inline-block;
+  flex-shrink: 0;
 }
 
 .tracker-meta-line {
@@ -105,7 +130,8 @@
 }
 
 .tracker-order-code {
-  font-weight: 700;
+  font-family: var(--f-display);
+  font-weight: 400;
   color: var(--ink);
 }
 
@@ -121,6 +147,7 @@
 .tracker-total-price {
   font-weight: 700;
   color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Right Section: Actions */
@@ -136,108 +163,55 @@
   color: var(--on-blue);
   border: none;
   font-family: var(--f-body);
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   font-weight: 700;
-  padding: 6px 14px;
+  padding: 8px 16px;
+  min-height: 44px;
   border-radius: var(--radius-pill);
   cursor: pointer;
-  transition: opacity 0.15s ease;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .btn-tracker-view-ticket:hover {
-  opacity: 0.9;
+  background-color: #2D5296;
+  transform: translateY(-2px) rotate(-1deg);
+}
+
+.btn-tracker-view-ticket:focus-visible,
+.btn-tracker-dismiss:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
 }
 
 .btn-tracker-dismiss {
   background-color: var(--soft);
   color: var(--ink);
   border: 1px solid rgba(58, 36, 24, 0.2);
-  width: 26px;
-  height: 26px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  padding: 0;
 }
 
-/* ─── 2. Homepage Header / Hero Active Order Chip ─────────────────────────── */
-.boutique-active-order-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(30, 64, 175, 0.15);
-  border: 1px solid rgba(147, 197, 253, 0.35);
-  color: #1E40AF;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 7px 14px;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  transition: all 0.2s ease;
-  backdrop-filter: blur(8px);
+.btn-tracker-dismiss:hover {
+  background-color: #EADCB8;
+  transform: translateY(-2px) rotate(-1deg);
 }
 
-.boutique-active-order-chip:hover {
-  background: rgba(30, 64, 175, 0.25);
-  border-color: #1E40AF;
-  transform: translateY(-1px);
-}
-
-.hero-active-order-banner {
-  margin-bottom: 20px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: var(--radius-lg);
-  padding: 10px 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  max-width: 100%;
-}
-
-.hero-active-order-banner:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.4);
-}
-
-.hero-order-badge-live {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #38BDF8;
-  animation: trackerBlink 1.4s infinite;
-}
-
-.hero-order-banner-text {
-  font-size: 13px;
-  font-weight: 600;
-  color: #FFFFFF;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.hero-order-banner-link {
-  font-size: 12px;
-  font-weight: 800;
-  color: #93C5FD;
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  margin-left: 4px;
-}
-
-/* ─── 3. Modal Overlay for Digital Ticket & Active Orders Sheet ─────────── */
+/* ─── 2. Modal Overlay for Digital Ticket & Active Orders Sheet ─────────── */
 .ticket-modal-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(26, 24, 21, 0.65);
+  background-color: rgba(58, 36, 24, 0.62);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   z-index: 250;
@@ -245,32 +219,31 @@
   align-items: center;
   justify-content: center;
   padding: 16px;
-  animation: fadeInModal 0.2s ease-out;
   overflow-y: auto;
 }
 
 .ticket-modal-window {
-  background-color: var(--paper, #F7F4EB);
-  border: 1.5px solid var(--ink, #1A1815);
+  background-color: var(--paper);
+  border: 1.5px solid var(--ink);
   border-radius: var(--radius-card, 1.2rem);
   width: 100%;
   max-width: 440px;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 0 10px 30px rgba(58, 36, 24, 0.2);
+  overflow-x: hidden;
+  box-shadow: 0 12px 32px rgba(58, 36, 24, 0.24);
   position: relative;
   display: flex;
   flex-direction: column;
-  animation: scaleInModal 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Multi-order back bar above ticket */
 .ticket-multi-back-bar {
-  padding: 10px 14px 4px;
+  padding: 8px 14px;
   display: flex;
   align-items: center;
-  background: var(--paper, #F7F4EB);
-  border-bottom: 1px dashed rgba(26, 24, 21, 0.2);
+  background: var(--soft);
+  border-bottom: 1.5px dashed rgba(58, 36, 24, 0.22);
 }
 
 .btn-back-to-orders-list {
@@ -280,11 +253,12 @@
   background: transparent;
   border: none;
   font-family: var(--f-body);
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   font-weight: 700;
-  color: var(--blue, #1B3B64);
+  color: var(--blue);
   cursor: pointer;
-  padding: 4px 6px;
+  padding: 6px 10px;
+  min-height: 44px;
   border-radius: var(--radius-pill);
 }
 
@@ -292,52 +266,65 @@
   text-decoration: underline;
 }
 
+.btn-back-to-orders-list:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+
 /* Sheet Top Bar */
 .sheet-top-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 18px 12px;
-  border-bottom: 1.5px solid var(--ink, #1A1815);
-  background-color: var(--paper, #F7F4EB);
+  gap: 10px;
+  padding: 14px 18px 12px;
+  border-bottom: 2px dotted rgba(58, 36, 24, 0.22);
+  background-color: var(--paper);
 }
 
 .sheet-title-group {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--ink, #1A1815);
+  color: var(--ink);
 }
 
 .sheet-title {
   margin: 0;
-  font-family: var(--f-display, 'Caprasimo', cursive);
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--ink, #1A1815);
-  letter-spacing: -0.01em;
+  font-family: var(--f-display);
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--ink);
 }
 
 .sheet-close-btn {
-  background: transparent;
-  border: 1px solid rgba(26, 24, 21, 0.2);
+  background-color: var(--soft);
+  border: 1px solid rgba(58, 36, 24, 0.2);
   border-radius: 50%;
-  width: 30px;
-  height: 30px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--ink, #1A1815);
+  color: var(--ink);
   cursor: pointer;
-  transition: all 0.15s ease;
+  padding: 0;
 }
 
 .sheet-close-btn:hover {
-  background-color: rgba(26, 24, 21, 0.08);
+  background-color: var(--sun);
+  transform: translateY(-2px) rotate(-1deg);
+}
+
+.sheet-close-btn:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
 }
 
 .sheet-body {
-  padding: 16px 18px 24px;
+  padding: 16px 18px 22px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -345,15 +332,15 @@
 
 .sheet-caption {
   margin: 0;
-  font-size: 0.85rem;
-  color: var(--muted, #6F6659);
+  font-size: 0.9rem;
+  color: var(--muted);
   font-weight: 500;
 }
 
 .sheet-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .sheet-item-row {
@@ -362,20 +349,22 @@
   justify-content: space-between;
   gap: 12px;
   padding: 12px 14px;
-  border: 1.5px solid var(--ink, #1A1815);
-  border-radius: var(--radius-md, 0.75rem);
-  background: var(--paper, #F7F4EB);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-card, 1.2rem);
+  background: var(--soft);
   cursor: pointer;
-  transition: transform 0.12s ease, background-color 0.12s ease;
+  min-height: 56px;
+  transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 .sheet-item-row:hover {
-  background-color: rgba(26, 24, 21, 0.04);
-  transform: translateY(-1px);
+  background-color: #EADCB8;
+  transform: translateY(-2px);
 }
 
-.sheet-item-row:active {
-  transform: translateY(0);
+.sheet-item-row:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
 }
 
 .sheet-item-left {
@@ -386,15 +375,15 @@
 }
 
 .sheet-item-code {
-  font-family: var(--f-display, 'Caprasimo', cursive);
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--ink, #1A1815);
+  font-family: var(--f-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--ink);
 }
 
 .sheet-item-meta {
-  font-size: 0.8rem;
-  color: var(--muted, #6F6659);
+  font-size: 0.84rem;
+  color: var(--muted);
 }
 
 .sheet-item-right {
@@ -406,105 +395,42 @@
 }
 
 .sheet-item-total {
-  font-family: var(--f-body);
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--ink, #1A1815);
+  font-family: var(--f-display);
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
-.ticket-modal-top-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 20px 12px;
-  position: sticky;
-  top: 0;
-  background: rgba(236, 239, 243, 0.94);
-  backdrop-filter: blur(10px);
-  z-index: 10;
-  border-bottom: 1px solid rgba(203, 213, 225, 0.6);
-}
-
-.ticket-modal-title-group {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.ticket-modal-title {
-  font-size: 15px;
-  font-weight: 800;
-  color: #0A0F1D;
-  letter-spacing: -0.01em;
-}
-
-.ticket-modal-close-btn {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 50%;
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #64748B;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  box-shadow: var(--shadow-xs);
-}
-
-.ticket-modal-close-btn:hover {
-  background-color: #FEE2E2;
-  color: #DC2626;
-  border-color: #FCA5A5;
-}
-
-.ticket-modal-body {
-  padding: 14px 16px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-/* Compact adjustments when inside modal */
-.ticket-modal-body .ticket-page-container {
-  min-height: auto;
-  padding: 0;
-  background: transparent;
-}
-
-.ticket-modal-body .ticket-header-bar {
-  display: none; /* Hide internal header since modal top bar has close button */
-}
-
-/* Responsive adjustments */
 @media (max-width: 480px) {
-  .active-order-floating-bar {
-    width: calc(100% - 24px);
-    bottom: 14px;
-  }
-
   .active-order-tracker-card {
-    padding: 10px 12px;
+    padding: 12px 14px;
     gap: 10px;
   }
 
-  .tracker-icon-badge {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-  }
-
   .tracker-meta-line {
-    font-size: 12.5px;
-  }
-
-  .btn-tracker-view-ticket {
-    font-size: 11.5px;
-    padding: 8px 12px;
+    font-size: 0.84rem;
   }
 
   .ticket-modal-window {
     max-height: 94vh;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ticket-modal-overlay {
+    animation: fadeInModal 0.2s ease-out;
+  }
+  .ticket-modal-window {
+    animation: scaleInModal 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-tracker-view-ticket:hover,
+  .btn-tracker-dismiss:hover,
+  .sheet-close-btn:hover,
+  .sheet-item-row:hover {
+    transform: none !important;
   }
 }

@@ -42,49 +42,49 @@ export const ActiveOrderTracker = memo(({
 
   if (count === 0) return null;
 
-  // Status presentation config - Anti-Slop Vintage
+  // Status presentation config — sesuai status nyata di kode
   const getStatusConfig = (status) => {
     switch (status) {
       case 'paid_processing':
         return {
-          icon: <ChefHat size={16} strokeWidth={2.2} />,
+          icon: <ChefHat size={17} strokeWidth={2.2} />,
           pillClass: 'processing',
           label: 'Sedang dibuat',
           badgeClass: 'processing',
         };
       case 'completed':
         return {
-          icon: <CheckCircle2 size={16} strokeWidth={2.4} />,
+          icon: <CheckCircle2 size={17} strokeWidth={2.4} />,
           pillClass: 'completed',
           label: 'Siap diambil',
           badgeClass: 'completed',
         };
       case 'cancelled':
         return {
-          icon: <AlertCircle size={16} strokeWidth={2.2} />,
+          icon: <AlertCircle size={17} strokeWidth={2.2} />,
           pillClass: 'cancelled',
           label: 'Dibatalkan',
           badgeClass: 'cancelled',
         };
       case 'waiting_qris_verification':
         return {
-          icon: <CreditCard size={16} strokeWidth={2.2} />,
+          icon: <CreditCard size={17} strokeWidth={2.2} />,
           pillClass: 'waiting-qris',
-          label: 'Menunggu cek kasir',
+          label: 'Tunggu konfirmasi kasir',
           badgeClass: 'waiting-qris',
         };
       case 'waiting_payment':
       default:
         return {
-          icon: <Clock size={16} strokeWidth={2.2} />,
+          icon: <Clock size={17} strokeWidth={2.2} />,
           pillClass: 'waiting',
-          label: 'Menunggu pembayaran',
+          label: 'Belum bayar',
           badgeClass: 'waiting',
         };
     }
   };
 
-  // 1. Jika hanya satu pesanan, tampilan seperti sekarang
+  // 1. Jika hanya satu pesanan
   if (count === 1) {
     const singleOrder = effectiveOrders[0];
     const statusConfig = getStatusConfig(singleOrder.status);
@@ -102,23 +102,31 @@ export const ActiveOrderTracker = memo(({
           <div
             className="tracker-left-group"
             onClick={() => onOpenTicket && onOpenTicket(singleOrder)}
-            style={{ cursor: 'pointer' }}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                if (onOpenTicket) onOpenTicket(singleOrder);
+              }
+            }}
+            aria-label={`Buka tiket pesanan ${displayCode}`}
           >
-            <div className={`tracker-icon-badge ${statusConfig.badgeClass}`}>
+            <div className={`tracker-icon-badge ${statusConfig.badgeClass}`} aria-hidden="true">
               {statusConfig.icon}
             </div>
 
             <div className="tracker-text-block">
               <div className={`tracker-status-pill ${statusConfig.pillClass}`}>
-                <span className="tracker-pulse-dot" />
+                <span className="tracker-pulse-dot" aria-hidden="true" />
                 <span>{statusConfig.label}</span>
               </div>
 
               <div className="tracker-meta-line">
                 <span className="tracker-order-code">{displayCode}</span>
-                <span className="tracker-sep">•</span>
+                <span className="tracker-sep" aria-hidden="true">•</span>
                 <span className="tracker-table-badge">{formatLocationDisplay(singleOrder.table_number)}</span>
-                <span className="tracker-sep">•</span>
+                <span className="tracker-sep" aria-hidden="true">•</span>
                 <span className="tracker-total-price">{formatRupiah(singleOrder.total_price)}</span>
               </div>
             </div>
@@ -142,7 +150,7 @@ export const ActiveOrderTracker = memo(({
                 aria-label="Tutup notifikasi pesanan"
                 title="Tutup"
               >
-                <X size={15} />
+                <X size={16} />
               </button>
             )}
           </div>
@@ -151,7 +159,7 @@ export const ActiveOrderTracker = memo(({
     );
   }
 
-  // 2. Jika lebih dari satu, tracker menampilkan ringkasan: "2 pesanan aktif" dengan status pesanan terbaru
+  // 2. Jika lebih dari satu pesanan aktif
   const latestOrder = effectiveOrders[effectiveOrders.length - 1];
   const latestStatusConfig = getStatusConfig(latestOrder.status);
   const totalAll = effectiveOrders.reduce((acc, ord) => acc + (Number(ord.total_price) || 0), 0);
@@ -173,21 +181,29 @@ export const ActiveOrderTracker = memo(({
         <div
           className="tracker-left-group"
           onClick={handleOpenMulti}
-          style={{ cursor: 'pointer' }}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handleOpenMulti();
+            }
+          }}
+          aria-label={`Buka daftar ${count} pesanan aktif`}
         >
-          <div className={`tracker-icon-badge ${latestStatusConfig.badgeClass}`}>
+          <div className={`tracker-icon-badge ${latestStatusConfig.badgeClass}`} aria-hidden="true">
             {latestStatusConfig.icon}
           </div>
 
           <div className="tracker-text-block">
             <div className={`tracker-status-pill ${latestStatusConfig.pillClass}`}>
-              <span className="tracker-pulse-dot" />
+              <span className="tracker-pulse-dot" aria-hidden="true" />
               <span>{latestStatusConfig.label}</span>
             </div>
 
             <div className="tracker-meta-line">
               <span className="tracker-order-code">{count} pesanan aktif</span>
-              <span className="tracker-sep">•</span>
+              <span className="tracker-sep" aria-hidden="true">•</span>
               <span className="tracker-total-price">{formatRupiah(totalAll)}</span>
             </div>
           </div>

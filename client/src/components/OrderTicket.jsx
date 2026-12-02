@@ -3,7 +3,6 @@ import { QRCodeSVG } from 'qrcode.react';
 import { X } from 'lucide-react';
 import { formatRupiah, formatLocationDisplay } from '../utils/formatters';
 import {
-  fetchOrderStatusApi,
   fetchOrderByCodeApi,
   fetchQrisSettingsApi,
   confirmQrisPaymentApi,
@@ -11,10 +10,23 @@ import {
 } from '../services/api';
 import '../styles/order-ticket.css';
 
+const QRIS_STEPS = [
+  { key: 'waiting_payment', label: 'Bayar' },
+  { key: 'waiting_qris_verification', label: 'Cek kasir' },
+  { key: 'paid_processing', label: 'Dibuat' },
+  { key: 'completed', label: 'Siap' },
+];
+
+const CASH_STEPS = [
+  { key: 'waiting_payment', label: 'Bayar' },
+  { key: 'paid_processing', label: 'Dibuat' },
+  { key: 'completed', label: 'Siap' },
+];
+
 export const OrderTicket = ({ order, onBackToMenu, onGoHome, onClose, onCancelOrder, onOrderUpdate }) => {
   const [localOrder, setLocalOrder] = useState(order);
   const [currentStatus, setCurrentStatus] = useState(order?.status || 'waiting_payment');
-  const [countdown, setCountdown] = useState(null); // null when inactive
+  const [countdown, setCountdown] = useState(null);
   const [isCountdownCancelled, setIsCountdownCancelled] = useState(false);
   const [qrisSettings, setQrisSettings] = useState(null);
   const [isConfirmingQris, setIsConfirmingQris] = useState(false);
@@ -133,28 +145,55 @@ export const OrderTicket = ({ order, onBackToMenu, onGoHome, onClose, onCancelOr
     }
   };
 
-  // Status badge config: Menunggu Pembayaran, Menunggu cek kasir, Diproses, Selesai, Dibatalkan
-  const getStatusBadge = () => {
+  const activeData = localOrder || order;
+  const isQrisOrder = activeData?.payment_method === 'qris';
+
+  // Status badge & copy — sesuai status nyata di kode
+  const getStatusPresentation = () => {
     switch (currentStatus) {
       case 'paid_processing':
-        return { label: 'Diproses', className: 'badge-processing' };
+        return {
+          label: 'Sedang dibuat',
+          desc: 'Pembayaran sudah dikonfirmasi kasir, pesananmu lagi dibuat.',
+          className: 'badge-processing',
+        };
       case 'completed':
-        return { label: 'Selesai', className: 'badge-completed' };
+        return {
+          label: 'Siap diambil',
+          desc: 'Pesananmu sudah jadi! Silakan ambil atau tunggu diantar.',
+          className: 'badge-completed',
+        };
       case 'cancelled':
-        return { label: 'Dibatalkan', className: 'badge-cancelled' };
+        return {
+          label: 'Dibatalkan',
+          desc: 'Pesanan ini telah dibatalkan.',
+          className: 'badge-cancelled',
+        };
       case 'waiting_qris_verification':
-        return { label: 'Menunggu cek kasir', className: 'badge-waiting-qris' };
+        return {
+          label: 'Menunggu konfirmasi kasir',
+          desc: 'Menunggu kasir mengecek pembayaran QRIS. Pesanan baru mulai dibuat setelah kasir mengonfirmasi pembayaran.',
+          className: 'badge-waiting-qris',
+        };
       case 'waiting_payment':
       default:
-        return { label: 'Menunggu Pembayaran', className: 'badge-waiting' };
+        return {
+          label: 'Belum bayar',
+          desc: isQrisOrder
+            ? 'Scan QRIS di bawah, bayar sesuai total, lalu tekan "Sudah bayar".'
+            : 'Bayar langsung di kasir. Pesanan baru mulai dibuat setelah dibayar.',
+          className: 'badge-waiting',
+        };
     }
   };
 
-  const activeData = localOrder || order;
-  const statusBadge = getStatusBadge();
+  const statusInfo = getStatusPresentation();
   const displayCode = activeData?.order_code?.startsWith('#')
     ? activeData.order_code
     : '#' + (activeData?.order_code || 'BC-100');
+
+  const steps = isQrisOrder ? QRIS_STEPS : CASH_STEPS;
+  const activeStepIndex = steps.findIndex((s) => s.key === currentStatus);
 
   // Value encoded in the QR code for cashier scanning
   const qrPayload = JSON.stringify({
@@ -168,53 +207,107 @@ export const OrderTicket = ({ order, onBackToMenu, onGoHome, onClose, onCancelOr
 
   return (
     <div className="nota-warung-container">
-      {/* 1. Judul kecil "Tiket Pesanan" dan tombol tutup */}
+      {/* 1. Header kecil "Tiket pesanan" & tombol tutup 44px */}
       <header className="nota-header">
-        <span className="nota-header-title">Tiket Pesanan</span>
+        <span id="ticket-modal-title" className="nota-header-title">
+          Tiket pesanan
+        </span>
         {handleClose && (
           <button
             type="button"
             className="nota-close-btn"
             onClick={handleClose}
-            aria-label="Tutup tiket"
+            aria-label="Tutup tiket pesanan"
           >
-            <X size={16} />
+            <X size={18} />
           </button>
         )}
       </header>
 
-      {/* 2. Status Badge & Kode pesanan besar, misalnya "#BC-102", di tengah dengan huruf Caprasimo */}
+      {/* 2. Kode pesanan besar dalam kotak berbingkai miring -2deg & nomor meja */}
       <div className="nota-code-section">
-        <div className={`nota-status-badge ${statusBadge.className}`}>
-          <span>{statusBadge.label}</span>
+        <div className="nota-code-stamp">
+          <h1 className="nota-order-code">{displayCode}</h1>
         </div>
-        <h1 className="nota-order-code">{displayCode}</h1>
+        <div className="nota-table-row">
+          <span className="navbar-pill-btn nota-table-pill">
+            Meja {formatLocationDisplay(activeData?.table_number)}
+          </span>
+          <span className="nota-customer-name">
+            {activeData?.customer_name || 'Pelanggan'}
+          </span>
+        </div>
       </div>
 
-      {/* 3. Baris meja dan nama pemesan */}
-      <div className="nota-meta-grid">
-        <div className="nota-meta-item">
-          <span className="nota-meta-label">Meja</span>
-          <span className="nota-meta-val">{formatLocationDisplay(activeData?.table_number)}</span>
+      {/* 3. Penanda langkah status (titik + garis) */}
+      <section className="nota-status-section" aria-label="Status Pesanan">
+        {currentStatus !== 'cancelled' ? (
+          <ol className="nota-stepper" aria-label="Tahapan pesanan">
+            {steps.map((step, idx) => {
+              const isCompleted =
+                currentStatus === 'completed'
+                  ? idx < steps.length
+                  : activeStepIndex > idx;
+              const isActive =
+                currentStatus !== 'completed' && activeStepIndex === idx;
+
+              return (
+                <li
+                  key={step.key}
+                  className={`nota-step-item ${isCompleted ? 'is-done' : ''} ${
+                    isActive ? 'is-active' : ''
+                  }`}
+                >
+                  <div className="nota-step-track">
+                    {idx > 0 && (
+                      <span
+                        className={`nota-step-line ${
+                          idx <= activeStepIndex || currentStatus === 'completed'
+                            ? 'is-done'
+                            : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="nota-step-dot" aria-hidden="true" />
+                    {idx < steps.length - 1 && (
+                      <span
+                        className={`nota-step-line ${
+                          idx < activeStepIndex || currentStatus === 'completed'
+                            ? 'is-done'
+                            : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    )}
+                  </div>
+                  <span className="nota-step-label">{step.label}</span>
+                </li>
+              );
+            })}
+          </ol>
+        ) : null}
+
+        <div className={`nota-status-summary ${statusInfo.className}`}>
+          <span className="nota-status-pill-text">{statusInfo.label}</span>
+          <p className="nota-status-desc">{statusInfo.desc}</p>
         </div>
-        <div className="nota-meta-item">
-          <span className="nota-meta-label">Pemesan</span>
-          <span className="nota-meta-val">{activeData?.customer_name || 'Pelanggan'}</span>
-        </div>
-      </div>
+      </section>
 
       {activeData?.notes && (
         <div className="nota-notes-box">
-          <span className="nota-meta-label">Catatan:</span> {activeData.notes}
+          <span className="nota-notes-label">Catatan:</span> {activeData.notes}
         </div>
       )}
 
-      {/* 4. Daftar menu dan total, menggunakan gaya daftar titik-titik */}
-      <div className="nota-items-section">
+      {/* 4. Daftar pesanan: "2x nama ........ subtotal" + Total besar */}
+      <section className="nota-items-section" aria-label="Daftar Pesanan">
         <div className="nota-items-list">
           {activeData?.items?.map((item, idx) => (
             <div key={idx} className="nota-item-row">
-              <span className="nota-item-name">{item.name} ×{item.quantity}</span>
+              <span className="nota-item-name">
+                {item.quantity}x {item.name}
+              </span>
               <span className="nota-dots" aria-hidden="true" />
               <span className="nota-item-price">
                 {formatRupiah(item.subtotal || item.price * item.quantity)}
@@ -228,61 +321,62 @@ export const OrderTicket = ({ order, onBackToMenu, onGoHome, onClose, onCancelOr
           <span className="nota-dots" aria-hidden="true" />
           <span className="nota-total-val">{formatRupiah(activeData?.total_price || 0)}</span>
         </div>
-      </div>
+      </section>
 
-      {/* 5. Garis sobekan */}
+      {/* 5. Garis sobekan putus-putus dengan lubang setengah lingkaran di kiri-kanan */}
       <div className="nota-tear-line" aria-hidden="true">
         <span className="tear-cutout-left" />
         <span className="tear-dashed-line" />
         <span className="tear-cutout-right" />
       </div>
 
-      {/* 6. QR tiket kecil (~140px) untuk kasir, dengan teks "Tunjukkan ke kasir saat memesan." */}
+      {/* 6. QR tiket untuk kasir */}
       <div className="nota-qr-section">
         <div className="nota-qr-frame">
           <QRCodeSVG
             value={qrPayload}
-            size={140}
+            size={136}
             level="M"
             fgColor="#3A2418"
-            bgColor="#FBF4E2"
+            bgColor="#FFFFFF"
           />
         </div>
-        <p className="nota-qr-hint">Tunjukkan ke kasir saat memesan.</p>
+        <p className="nota-qr-hint">Tunjukkan QR ini ke kasir.</p>
       </div>
 
-      {/* 7. Bagian bayar, hanya jika metode QRIS */}
-      {activeData?.payment_method === 'qris' && (
+      {/* 7. Bagian bayar QRIS (dalam bingkai putih bersudut membulat) */}
+      {isQrisOrder && (
         <div className="nota-payment-box">
-          <h2 className="nota-payment-title">Cara bayar</h2>
+          <h2 className="nota-payment-title">Bayar pakai QRIS</h2>
           <ol className="nota-steps-list">
-            <li>Scan kode QR QRIS toko.</li>
-            <li>Ketik nominal persis: <strong>{formatRupiah(activeData?.total_price || 0)}</strong>.</li>
-            <li>Tekan "Sudah bayar".</li>
+            <li>Scan kode QR di bawah dari aplikasi bank atau e-wallet.</li>
+            <li>Pastikan nominal pas: <strong>{formatRupiah(activeData?.total_price || 0)}</strong>.</li>
+            <li>Setelah transfer berhasil, tekan <strong>&ldquo;Sudah bayar&rdquo;</strong>.</li>
           </ol>
 
-          {/* Gambar QRIS toko atau pesan belum tersedia */}
-          {qrisSettings?.qris_image ? (
-            <div className="nota-merchant-qris-wrap">
-              <img
-                src={qrisSettings.qris_image}
-                alt="Kode QR QRIS Toko"
-                className="nota-merchant-qris-img"
-                loading="lazy"
-              />
-              <span className="nota-merchant-name">
-                {qrisSettings.qris_merchant_name || "Angkringan Blue'sukan Kopi"}
-              </span>
-            </div>
-          ) : (
-            <p className="nota-qris-empty">
-              Kode QR belum tersedia. Tunjukkan kode tiket ini ke kasir.
-            </p>
-          )}
+          <div className="nota-qris-white-frame">
+            {qrisSettings?.qris_image ? (
+              <div className="nota-merchant-qris-wrap">
+                <img
+                  src={qrisSettings.qris_image}
+                  alt="Kode QR QRIS Toko"
+                  className="nota-merchant-qris-img"
+                  loading="lazy"
+                />
+                <span className="nota-merchant-name">
+                  {qrisSettings.qris_merchant_name || "Angkringan Blue'sukan Kopi"}
+                </span>
+              </div>
+            ) : (
+              <p className="nota-qris-empty">
+                Gambar QRIS belum tersedia. Tunjukkan tiket {displayCode} ke kasir.
+              </p>
+            )}
+          </div>
 
           {/* Kotak Salin Kode */}
           <div className="nota-copy-code-box">
-            <span className="nota-copy-label">Kode pesanan: <strong>{displayCode}</strong></span>
+            <span className="nota-copy-label">Kode: <strong>{displayCode}</strong></span>
             <button
               type="button"
               className="btn-copy-code"
@@ -293,7 +387,7 @@ export const OrderTicket = ({ order, onBackToMenu, onGoHome, onClose, onCancelOr
                 }
               }}
             >
-              Salin Kode
+              Salin kode
             </button>
           </div>
 
@@ -305,32 +399,33 @@ export const OrderTicket = ({ order, onBackToMenu, onGoHome, onClose, onCancelOr
               onClick={handleConfirmQrisPayment}
               disabled={isConfirmingQris}
             >
-              {isConfirmingQris ? 'Mengirim...' : 'Sudah bayar'}
+              {isConfirmingQris ? 'Mengirim konfirmasi...' : 'Sudah bayar'}
             </button>
           )}
 
-          {/* Teks status setelah diklik: Menunggu cek kasir */}
+          {/* Pesan setelah pelanggan klik "Sudah bayar" */}
           {currentStatus === 'waiting_qris_verification' && (
-            <div className="nota-waiting-qris-box">
-              <span>Menunggu cek kasir</span>
+            <div className="nota-waiting-qris-box" role="status">
+              <strong>Menunggu konfirmasi kasir.</strong>
+              <span>Pesanan baru mulai dibuat setelah kasir mengonfirmasi pembayaranmu.</span>
             </div>
           )}
         </div>
       )}
 
-      {/* 8. Bagian bayar, jika metode tunai */}
-      {activeData?.payment_method !== 'qris' && (
+      {/* 8. Bagian bayar tunai */}
+      {!isQrisOrder && (
         <div className="nota-cash-section">
           <p className="nota-cash-instruction">
-            Bayar di kasir. Sebutkan kode <strong>{displayCode}</strong> atau tunjukkan layar ini.
+            Bayar tunai di kasir. Sebutkan kode <strong>{displayCode}</strong> atau tunjukkan layar ini.
           </p>
         </div>
       )}
 
-      {/* Countdown notification when completed */}
+      {/* Countdown ketika selesai */}
       {countdown !== null && !isCountdownCancelled && (
         <div className="nota-countdown-box">
-          <span>Kembali ke beranda dalam {countdown} detik</span>
+          <span>Menutup tiket dalam {countdown} detik</span>
           <button type="button" onClick={() => setIsCountdownCancelled(true)}>
             Tetap di sini
           </button>
@@ -341,7 +436,7 @@ export const OrderTicket = ({ order, onBackToMenu, onGoHome, onClose, onCancelOr
       <div className="nota-bottom-actions">
         <button
           type="button"
-          className="btn-nota-home"
+          className="btn-hero-primary btn-nota-home"
           onClick={onGoHome || onBackToMenu}
         >
           Kembali ke beranda
@@ -349,10 +444,10 @@ export const OrderTicket = ({ order, onBackToMenu, onGoHome, onClose, onCancelOr
 
         <button
           type="button"
-          className="btn-nota-menu"
+          className="btn-all-menus btn-nota-menu"
           onClick={onBackToMenu}
         >
-          Pesan menu lagi
+          Kembali ke Menu
         </button>
 
         {isCanCancel && (

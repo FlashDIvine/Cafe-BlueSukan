@@ -1,5 +1,5 @@
 import React, { useEffect, Suspense, lazy } from 'react';
-import { X, ChevronLeft, ReceiptText, ChefHat, CheckCircle2, AlertCircle, CreditCard, Clock } from 'lucide-react';
+import { X, ChevronLeft, ReceiptText } from 'lucide-react';
 import { formatRupiah, formatLocationDisplay } from '../utils/formatters';
 import '../styles/active-order-tracker.css';
 
@@ -13,8 +13,8 @@ const ModalLoadingFallback = () => (
       style={{
         width: '32px',
         height: '32px',
-        border: '3px solid #E2E8F0',
-        borderTopColor: 'var(--blue, #1B3B64)',
+        border: '3px solid var(--soft, #F2E6C8)',
+        borderTopColor: 'var(--blue, #3560AD)',
         borderRadius: '50%',
         animation: 'spin 0.8s linear infinite',
       }}
@@ -26,34 +26,29 @@ const getStatusConfig = (status) => {
   switch (status) {
     case 'paid_processing':
       return {
-        icon: <ChefHat size={14} strokeWidth={2.2} />,
         pillClass: 'processing',
         label: 'Sedang dibuat',
       };
     case 'completed':
       return {
-        icon: <CheckCircle2 size={14} strokeWidth={2.4} />,
         pillClass: 'completed',
         label: 'Siap diambil',
       };
     case 'cancelled':
       return {
-        icon: <AlertCircle size={14} strokeWidth={2.2} />,
         pillClass: 'cancelled',
         label: 'Dibatalkan',
       };
     case 'waiting_qris_verification':
       return {
-        icon: <CreditCard size={14} strokeWidth={2.2} />,
         pillClass: 'waiting-qris',
-        label: 'Menunggu cek kasir',
+        label: 'Tunggu konfirmasi kasir',
       };
     case 'waiting_payment':
     default:
       return {
-        icon: <Clock size={14} strokeWidth={2.2} />,
         pillClass: 'waiting',
-        label: 'Menunggu pembayaran',
+        label: 'Belum bayar',
       };
   }
 };
@@ -102,14 +97,14 @@ export const ActiveOrderModal = ({
         className={`ticket-modal-window ${showListSheet ? 'active-orders-sheet-window' : ''}`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* 3. Tampilan Sheet Daftar Pesanan Aktif jika lebih dari satu dan belum memilih satu tiket */}
+        {/* Tampilan Sheet Daftar Pesanan Aktif jika lebih dari satu dan belum memilih satu tiket */}
         {showListSheet ? (
           <div className="active-orders-sheet-content">
             <div className="sheet-top-bar">
               <div className="sheet-title-group">
-                <ReceiptText size={18} />
+                <ReceiptText size={18} aria-hidden="true" />
                 <h2 id="ticket-modal-title" className="sheet-title">
-                  Pesanan Aktif ({orders.length})
+                  Tiket Pesanan Digital ({orders.length})
                 </h2>
               </div>
               <button
@@ -118,12 +113,12 @@ export const ActiveOrderModal = ({
                 onClick={onClose}
                 aria-label="Tutup daftar pesanan"
               >
-                <X size={16} />
+                <X size={18} />
               </button>
             </div>
 
             <div className="sheet-body">
-              <p className="sheet-caption">Ketuk baris untuk membuka tiket pesanan:</p>
+              <p className="sheet-caption">Pilih tiket untuk melihat detail &amp; status pesanan:</p>
               <div className="sheet-list">
                 {orders.map((ord) => {
                   const cfg = getStatusConfig(ord.status);
@@ -140,21 +135,22 @@ export const ActiveOrderModal = ({
                       tabIndex={0}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
-                          onSelectOrderCode && onSelectOrderCode(ord.order_code);
+                          e.preventDefault();
+                          if (onSelectOrderCode) onSelectOrderCode(ord.order_code);
                         }
                       }}
                     >
                       <div className="sheet-item-left">
                         <span className="sheet-item-code">{displayCode}</span>
                         <span className="sheet-item-meta">
-                          {formatLocationDisplay(ord.table_number)}
+                          Meja {formatLocationDisplay(ord.table_number)}
                           {ord.customer_name ? ` • ${ord.customer_name}` : ''}
                         </span>
                       </div>
 
                       <div className="sheet-item-right">
                         <div className={`tracker-status-pill ${cfg.pillClass}`}>
-                          <span className="tracker-pulse-dot" />
+                          <span className="tracker-pulse-dot" aria-hidden="true" />
                           <span>{cfg.label}</span>
                         </div>
                         <span className="sheet-item-total">{formatRupiah(ord.total_price)}</span>
@@ -176,7 +172,7 @@ export const ActiveOrderModal = ({
                   onClick={() => onSelectOrderCode && onSelectOrderCode(null)}
                 >
                   <ChevronLeft size={16} />
-                  <span>Daftar Pesanan ({orders.length})</span>
+                  <span>Semua tiket ({orders.length})</span>
                 </button>
               </div>
             )}
