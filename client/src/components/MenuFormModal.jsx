@@ -74,30 +74,29 @@ export const MenuFormModal = ({ isOpen, onClose, onSubmit, initialMenu, categori
   };
 
   return (
-    <div className="modal-overlay" onClick={onClose} role="dialog" aria-modal="true">
+    <div className="modal-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-labelledby="menu-form-title">
       <div
-        className="modal-content-card"
-        style={{ maxWidth: '500px', maxHeight: '90vh', overflowY: 'auto' }}
+        className="modal-content-card modal-content-card--md"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="modal-header">
           <div className="modal-title-wrap">
-            <Sparkles size={18} color="var(--color-primary)" />
-            <h3 className="modal-title">{isEditMode ? 'Edit Informasi Menu' : 'Tambah Menu Baru'}</h3>
+            <Sparkles size={18} className="modal-title-icon" aria-hidden="true" />
+            <h3 id="menu-form-title" className="modal-title">{isEditMode ? 'Edit Informasi Menu' : 'Tambah Menu Baru'}</h3>
           </div>
           <button type="button" className="modal-close-btn" onClick={onClose} aria-label="Tutup">
-            <X size={16} />
+            <X size={18} />
           </button>
         </div>
 
         {errorMsg && (
-          <div className="form-error-msg" style={{ marginBottom: '12px', padding: '8px 12px', backgroundColor: '#FEE2E2', borderRadius: 'var(--radius-sm)' }}>
-            <AlertCircle size={14} />
+          <div className="form-error-msg" role="alert">
+            <AlertCircle size={15} />
             <span>{errorMsg}</span>
           </div>
         )}
 
-        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        <form onSubmit={handleSubmit} className="menu-form-body">
           {/* Nama Menu */}
           <div className="form-group">
             <label className="form-label" htmlFor="menu-name">
@@ -115,7 +114,7 @@ export const MenuFormModal = ({ isOpen, onClose, onSubmit, initialMenu, categori
           </div>
 
           {/* Kategori & Harga */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+          <div className="form-grid-2col">
             <div className="form-group">
               <label className="form-label" htmlFor="menu-category">
                 Kategori <span className="required-star">*</span>
@@ -184,8 +183,8 @@ export const MenuFormModal = ({ isOpen, onClose, onSubmit, initialMenu, categori
           </div>
 
           {/* Switch Status & Checkbox Favorit */}
-          <div style={{ display: 'flex', gap: '16px', marginTop: '4px' }}>
-            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', cursor: 'pointer' }}>
+          <div className="form-checkbox-group">
+            <label className="form-checkbox-label">
               <input
                 type="checkbox"
                 checked={isAvailable}
@@ -194,7 +193,7 @@ export const MenuFormModal = ({ isOpen, onClose, onSubmit, initialMenu, categori
               <span>Tersedia untuk Dipesan</span>
             </label>
 
-            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', cursor: 'pointer' }}>
+            <label className="form-checkbox-label">
               <input
                 type="checkbox"
                 checked={isPopular}
@@ -205,7 +204,7 @@ export const MenuFormModal = ({ isOpen, onClose, onSubmit, initialMenu, categori
           </div>
 
           {/* Actions */}
-          <div className="modal-actions" style={{ marginTop: '10px' }}>
+          <div className="modal-actions menu-form-actions">
             <button type="button" className="btn-secondary" onClick={onClose} disabled={isSubmitting}>
               Batal
             </button>

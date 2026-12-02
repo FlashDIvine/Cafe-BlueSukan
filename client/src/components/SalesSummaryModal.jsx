@@ -3,14 +3,12 @@ import {
   TrendingUp,
   X,
   Calendar,
-  ShoppingBag,
   Award,
   CreditCard,
   QrCode,
   Banknote,
   RefreshCw,
   AlertCircle,
-  Percent,
 } from 'lucide-react';
 import { formatRupiah } from '../utils/formatters';
 import { fetchDailySalesSummaryApi } from '../services/api';
@@ -69,108 +67,67 @@ export const SalesSummaryModal = ({ isOpen, onClose }) => {
   const debitPct = totalRevenue > 0 ? Math.round((debitAmount / totalRevenue) * 100) : 0;
 
   return (
-    <div className="pos-modal-backdrop" onClick={onClose} role="dialog" aria-modal="true">
+    <div className="modal-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-labelledby="sales-summary-title">
       <div
-        className="pos-modal-content sales-summary-modal-window"
+        className="modal-content-card modal-content-card--wide modal-content-card--flush"
         onClick={(e) => e.stopPropagation()}
-        style={{ maxWidth: '640px', width: '92%' }}
       >
         {/* Header */}
-        <div className="pos-modal-header" style={{ padding: '16px 20px', borderBottom: '1px solid #E2E8F0' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div
-              style={{
-                width: '36px',
-                height: '36px',
-                borderRadius: '10px',
-                backgroundColor: 'rgba(30, 64, 175, 0.1)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--color-primary)',
-              }}
-            >
+        <div className="cashier-modal-header">
+          <div className="cashier-modal-title-group">
+            <div className="sales-header-icon" aria-hidden="true">
               <TrendingUp size={20} strokeWidth={2.4} />
             </div>
             <div>
-              <h2 style={{ margin: 0, fontSize: '17px', fontWeight: '800', color: '#0F172A' }}>
+              <h2 id="sales-summary-title" className="cashier-modal-title">
                 Laporan Penjualan Harian
               </h2>
-              <span style={{ fontSize: '12px', color: '#64748B' }}>
+              <span className="cashier-modal-subtitle">
                 Omzet, metode bayar, dan menu terlaris
               </span>
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div className="cashier-modal-header-actions">
             <button
               type="button"
               onClick={() => loadSummary(selectedDate)}
-              className="pos-btn-refresh"
-              style={{ padding: '6px', background: '#F1F5F9', color: '#334155' }}
+              className="cashier-modal-close-btn"
               title="Perbarui Data"
+              aria-label="Perbarui data laporan"
             >
-              <RefreshCw size={14} className={isLoading ? 'animate-spin' : ''} />
+              <RefreshCw size={17} className={isLoading ? 'animate-spin' : ''} />
             </button>
             <button
               type="button"
-              className="pos-modal-close"
+              className="cashier-modal-close-btn"
               onClick={onClose}
               aria-label="Tutup modal"
-              style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '4px', color: '#64748B' }}
             >
-              <X size={20} />
+              <X size={18} />
             </button>
           </div>
         </div>
 
         {/* Date Filter Bar */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '12px 20px',
-            backgroundColor: '#F8FAFC',
-            borderBottom: '1px solid #E2E8F0',
-            flexWrap: 'wrap',
-            gap: '8px',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: '#475569', fontWeight: '600' }}>
-            <Calendar size={15} color="var(--color-primary)" />
+        <div className="sales-date-bar">
+          <div className="sales-date-label">
+            <Calendar size={15} aria-hidden="true" />
             <span>Pilih Tanggal Laporan:</span>
           </div>
-          <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+          <div className="sales-date-controls">
             <input
               type="date"
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
-              style={{
-                padding: '6px 12px',
-                borderRadius: 'var(--radius-md)',
-                border: '1px solid #CBD5E1',
-                fontSize: '13px',
-                fontFamily: 'inherit',
-                fontWeight: '600',
-                color: '#1E293B',
-                background: '#FFFFFF',
-              }}
+              className="sales-date-input"
+              aria-label="Tanggal laporan"
             />
             {selectedDate !== getTodayDateStr() && (
               <button
                 type="button"
                 onClick={() => setSelectedDate(getTodayDateStr())}
-                style={{
-                  padding: '6px 10px',
-                  borderRadius: 'var(--radius-md)',
-                  border: 'none',
-                  background: 'rgba(30, 64, 175, 0.12)',
-                  color: 'var(--color-primary)',
-                  fontSize: '12px',
-                  fontWeight: '700',
-                  cursor: 'pointer',
-                }}
+                className="sales-today-btn"
               >
                 Hari Ini
               </button>
@@ -179,354 +136,164 @@ export const SalesSummaryModal = ({ isOpen, onClose }) => {
         </div>
 
         {/* Modal Body */}
-        <div style={{ padding: '20px', maxHeight: '72vh', overflowY: 'auto' }}>
+        <div className="sales-summary-body">
           {isLoading && !summaryData ? (
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '40px 0', gap: '12px' }}>
-              <div
-                style={{
-                  width: '32px',
-                  height: '32px',
-                  border: '3px solid #E2E8F0',
-                  borderTopColor: 'var(--color-primary)',
-                  borderRadius: '50%',
-                  animation: 'spin 0.8s linear infinite',
-                }}
-              />
-              <span style={{ fontSize: '13px', color: '#64748B' }}>Memuat data ringkasan harian...</span>
+            <div className="sales-state-box">
+              <div className="sales-spinner" />
+              <span>Memuat data ringkasan harian...</span>
             </div>
           ) : errorMessage ? (
-            <div style={{ padding: '20px', textAlign: 'center', color: '#EF4444', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+            <div className="sales-error-box">
               <AlertCircle size={28} />
-              <p style={{ margin: 0, fontSize: '14px', fontWeight: '600' }}>{errorMessage}</p>
+              <p className="sales-error-text">{errorMessage}</p>
               <button
                 type="button"
                 onClick={() => loadSummary(selectedDate)}
-                style={{
-                  marginTop: '8px',
-                  padding: '6px 16px',
-                  borderRadius: 'var(--radius-pill)',
-                  border: 'none',
-                  background: 'var(--color-primary)',
-                  color: '#FFFFFF',
-                  fontWeight: '700',
-                  cursor: 'pointer',
-                }}
+                className="btn-primary"
               >
                 Coba Lagi
               </button>
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+            <>
               {/* 3 Key Metric Cards */}
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
-                  gap: '12px',
-                }}
-              >
+              <div className="sales-metrics-grid">
                 {/* 1. Total Omzet */}
-                <div
-                  style={{
-                    backgroundColor: '#EFF6FF',
-                    border: '1.5px solid #BFDBFE',
-                    borderRadius: 'var(--radius-lg)',
-                    padding: '14px 16px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '4px',
-                  }}
-                >
-                  <span style={{ fontSize: '11.5px', fontWeight: '700', color: '#1E40AF', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                    Total Omzet
-                  </span>
-                  <span style={{ fontSize: '20px', fontWeight: '900', color: '#1E3A8A' }}>
-                    {formatRupiah(totalRevenue)}
-                  </span>
-                  <span style={{ fontSize: '11px', color: '#60A5FA' }}>
-                    Pesanan terkonfirmasi & selesai
-                  </span>
+                <div className="sales-metric-card omzet">
+                  <span className="sales-metric-label">Total Omzet</span>
+                  <span className="sales-metric-val">{formatRupiah(totalRevenue)}</span>
+                  <span className="sales-metric-sub">Pesanan terkonfirmasi &amp; selesai</span>
                 </div>
 
                 {/* 2. Total Transaksi */}
-                <div
-                  style={{
-                    backgroundColor: '#ECFDF5',
-                    border: '1.5px solid #A7F3D0',
-                    borderRadius: 'var(--radius-lg)',
-                    padding: '14px 16px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '4px',
-                  }}
-                >
-                  <span style={{ fontSize: '11.5px', fontWeight: '700', color: '#065F46', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                    Total Transaksi
-                  </span>
-                  <span style={{ fontSize: '20px', fontWeight: '900', color: '#064E3B' }}>
-                    {summaryData?.total_orders || 0}
-                  </span>
-                  <span style={{ fontSize: '11px', color: '#34D399' }}>
-                    Meja/pesanan terlayani
-                  </span>
+                <div className="sales-metric-card orders">
+                  <span className="sales-metric-label">Total Transaksi</span>
+                  <span className="sales-metric-val">{summaryData?.total_orders || 0}</span>
+                  <span className="sales-metric-sub">Pesanan terlayani</span>
                 </div>
 
                 {/* 3. Average Order Value (AOV) */}
-                <div
-                  style={{
-                    backgroundColor: '#FDF4FF',
-                    border: '1.5px solid #F5D0FE',
-                    borderRadius: 'var(--radius-lg)',
-                    padding: '14px 16px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '4px',
-                  }}
-                >
-                  <span style={{ fontSize: '11.5px', fontWeight: '700', color: '#86198F', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                    Rata-rata Order
-                  </span>
-                  <span style={{ fontSize: '20px', fontWeight: '900', color: '#701A75' }}>
+                <div className="sales-metric-card aov">
+                  <span className="sales-metric-label">Rata-rata Order</span>
+                  <span className="sales-metric-val">
                     {formatRupiah(summaryData?.average_order_value || 0)}
                   </span>
-                  <span style={{ fontSize: '11px', color: '#C084FC' }}>
-                    Average Order Value (AOV)
-                  </span>
+                  <span className="sales-metric-sub">Average Order Value (AOV)</span>
                 </div>
               </div>
 
               {/* Payment Methods Breakdown */}
-              <div
-                style={{
-                  backgroundColor: '#FFFFFF',
-                  border: '1px solid #E2E8F0',
-                  borderRadius: 'var(--radius-lg)',
-                  padding: '16px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '12px',
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <h3 style={{ margin: 0, fontSize: '14px', fontWeight: '800', color: '#1E293B' }}>
-                    Distribusi Metode Pembayaran
-                  </h3>
-                  <span style={{ fontSize: '11.5px', color: '#64748B' }}>
-                    Proporsi Omzet
-                  </span>
+              <div className="sales-section-card">
+                <div className="sales-section-header">
+                  <h3 className="sales-section-title">Distribusi Metode Pembayaran</h3>
+                  <span className="sales-section-caption">Proporsi Omzet</span>
                 </div>
 
                 {/* Segmented Bar */}
-                <div
-                  style={{
-                    height: '10px',
-                    width: '100%',
-                    borderRadius: 'var(--radius-pill)',
-                    backgroundColor: '#F1F5F9',
-                    display: 'flex',
-                    overflow: 'hidden',
-                  }}
-                >
+                <div className="sales-progress-track">
                   {cashPct > 0 && (
                     <div
-                      style={{ width: `${cashPct}%`, backgroundColor: '#10B981' }}
+                      className="sales-progress-seg cash"
+                      style={{ width: `${cashPct}%` }}
                       title={`Cash: ${cashPct}%`}
                     />
                   )}
                   {qrisPct > 0 && (
                     <div
-                      style={{ width: `${qrisPct}%`, backgroundColor: '#2563EB' }}
+                      className="sales-progress-seg qris"
+                      style={{ width: `${qrisPct}%` }}
                       title={`QRIS: ${qrisPct}%`}
                     />
                   )}
                   {debitPct > 0 && (
                     <div
-                      style={{ width: `${debitPct}%`, backgroundColor: '#8B5CF6' }}
+                      className="sales-progress-seg debit"
+                      style={{ width: `${debitPct}%` }}
                       title={`Debit: ${debitPct}%`}
                     />
                   )}
                 </div>
 
                 {/* 3 Detail Columns */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', paddingTop: '4px' }}>
+                <div className="sales-payment-grid">
                   {/* Cash */}
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', padding: '8px 10px', background: '#F8FAFC', borderRadius: '8px', borderLeft: '3px solid #10B981' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', fontWeight: '700', color: '#047857' }}>
-                      <Banknote size={14} />
+                  <div className="sales-pay-card cash">
+                    <div className="sales-pay-card-head">
+                      <Banknote size={14} aria-hidden="true" />
                       <span>Cash</span>
-                      <span style={{ fontSize: '10px', color: '#64748B', marginLeft: 'auto' }}>({cashPct}%)</span>
+                      <span className="sales-pay-pct">({cashPct}%)</span>
                     </div>
-                    <span style={{ fontSize: '13px', fontWeight: '800', color: '#1E293B' }}>
-                      {formatRupiah(cashAmount)}
-                    </span>
+                    <span className="sales-pay-amount">{formatRupiah(cashAmount)}</span>
                   </div>
 
                   {/* QRIS */}
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', padding: '8px 10px', background: '#F8FAFC', borderRadius: '8px', borderLeft: '3px solid #2563EB' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', fontWeight: '700', color: '#1D4ED8' }}>
-                      <QrCode size={14} />
+                  <div className="sales-pay-card qris">
+                    <div className="sales-pay-card-head">
+                      <QrCode size={14} aria-hidden="true" />
                       <span>QRIS</span>
-                      <span style={{ fontSize: '10px', color: '#64748B', marginLeft: 'auto' }}>({qrisPct}%)</span>
+                      <span className="sales-pay-pct">({qrisPct}%)</span>
                     </div>
-                    <span style={{ fontSize: '13px', fontWeight: '800', color: '#1E293B' }}>
-                      {formatRupiah(qrisAmount)}
-                    </span>
+                    <span className="sales-pay-amount">{formatRupiah(qrisAmount)}</span>
                   </div>
 
                   {/* Debit */}
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', padding: '8px 10px', background: '#F8FAFC', borderRadius: '8px', borderLeft: '3px solid #8B5CF6' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', fontWeight: '700', color: '#6D28D9' }}>
-                      <CreditCard size={14} />
+                  <div className="sales-pay-card debit">
+                    <div className="sales-pay-card-head">
+                      <CreditCard size={14} aria-hidden="true" />
                       <span>Debit</span>
-                      <span style={{ fontSize: '10px', color: '#64748B', marginLeft: 'auto' }}>({debitPct}%)</span>
+                      <span className="sales-pay-pct">({debitPct}%)</span>
                     </div>
-                    <span style={{ fontSize: '13px', fontWeight: '800', color: '#1E293B' }}>
-                      {formatRupiah(debitAmount)}
-                    </span>
+                    <span className="sales-pay-amount">{formatRupiah(debitAmount)}</span>
                   </div>
                 </div>
               </div>
 
               {/* Top 5 Best Sellers */}
-              <div
-                style={{
-                  backgroundColor: '#FFFFFF',
-                  border: '1px solid #E2E8F0',
-                  borderRadius: 'var(--radius-lg)',
-                  padding: '16px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '12px',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <Award size={16} color="var(--color-primary)" />
-                  <h3 style={{ margin: 0, fontSize: '14px', fontWeight: '800', color: '#1E293B' }}>
-                    5 Menu Terlaris Hari Ini
-                  </h3>
+              <div className="sales-section-card">
+                <div className="sales-section-title-wrap">
+                  <Award size={17} aria-hidden="true" />
+                  <h3 className="sales-section-title">5 Menu Terlaris Hari Ini</h3>
                 </div>
 
                 {summaryData?.top_items?.length > 0 ? (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <div className="sales-top-list">
                     {summaryData.top_items.map((item, index) => {
-                      const rankColors = [
-                        { bg: '#FEF3C7', color: '#B45309', border: '#FDE68A' }, // 1st Gold
-                        { bg: '#F1F5F9', color: '#475569', border: '#CBD5E1' }, // 2nd Silver
-                        { bg: '#FFEDD5', color: '#C2410C', border: '#FED7AA' }, // 3rd Bronze
-                        { bg: '#F8FAFC', color: '#64748B', border: '#E2E8F0' }, // 4th
-                        { bg: '#F8FAFC', color: '#64748B', border: '#E2E8F0' }, // 5th
-                      ];
-                      const badge = rankColors[index] || rankColors[4];
+                      const rankClass =
+                        index === 0 ? 'rank-1' : index === 1 ? 'rank-2' : index === 2 ? 'rank-3' : '';
 
                       return (
-                        <div
-                          key={item.name + index}
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'space-between',
-                            padding: '10px 12px',
-                            borderRadius: '8px',
-                            background: '#F8FAFC',
-                            border: '1px solid #F1F5F9',
-                          }}
-                        >
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
-                            <div
-                              style={{
-                                width: '24px',
-                                height: '24px',
-                                borderRadius: '50%',
-                                background: badge.bg,
-                                color: badge.color,
-                                border: `1px solid ${badge.border}`,
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                fontSize: '11px',
-                                fontWeight: '900',
-                                flexShrink: 0,
-                              }}
-                            >
+                        <div key={item.name + index} className="sales-top-row">
+                          <div className="sales-top-left">
+                            <div className={`sales-rank-badge ${rankClass}`}>
                               #{index + 1}
                             </div>
-                            <span
-                              style={{
-                                fontSize: '13px',
-                                fontWeight: '700',
-                                color: '#1E293B',
-                                whiteSpace: 'nowrap',
-                                overflow: 'hidden',
-                                textOverflow: 'ellipsis',
-                              }}
-                            >
-                              {item.name}
-                            </span>
+                            <span className="sales-top-name">{item.name}</span>
                           </div>
 
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexShrink: 0 }}>
-                            <span
-                              style={{
-                                fontSize: '12px',
-                                fontWeight: '800',
-                                color: 'var(--color-primary)',
-                                backgroundColor: 'rgba(30, 64, 175, 0.08)',
-                                padding: '3px 8px',
-                                borderRadius: 'var(--radius-pill)',
-                              }}
-                            >
-                              {item.qty} porsi
-                            </span>
-                            <span style={{ fontSize: '13px', fontWeight: '800', color: '#0F172A', minWidth: '80px', textAlign: 'right' }}>
-                              {formatRupiah(item.revenue)}
-                            </span>
+                          <div className="sales-top-right">
+                            <span className="sales-qty-pill">{item.qty} porsi</span>
+                            <span className="sales-rev-val">{formatRupiah(item.revenue)}</span>
                           </div>
                         </div>
                       );
                     })}
                   </div>
                 ) : (
-                  <div
-                    style={{
-                      padding: '24px 16px',
-                      textAlign: 'center',
-                      color: '#94A3B8',
-                      fontSize: '13px',
-                      backgroundColor: '#F8FAFC',
-                      borderRadius: '8px',
-                    }}
-                  >
+                  <div className="sales-empty-box">
                     Belum ada menu yang terjual pada tanggal ini.
                   </div>
                 )}
               </div>
-            </div>
+            </>
           )}
         </div>
 
         {/* Footer */}
-        <div
-          style={{
-            padding: '12px 20px',
-            backgroundColor: '#F8FAFC',
-            borderTop: '1px solid #E2E8F0',
-            display: 'flex',
-            justifyContent: 'flex-end',
-          }}
-        >
+        <div className="cashier-modal-footer">
           <button
             type="button"
             onClick={onClose}
-            style={{
-              padding: '8px 20px',
-              borderRadius: 'var(--radius-pill)',
-              border: '1px solid #CBD5E1',
-              backgroundColor: '#FFFFFF',
-              color: '#334155',
-              fontWeight: '700',
-              fontSize: '13px',
-              cursor: 'pointer',
-            }}
+            className="btn-secondary btn-modal-close-full"
           >
             Tutup
           </button>

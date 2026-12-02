@@ -156,67 +156,27 @@ export const QrisManagementModal = ({ isOpen, onClose, onSuccess }) => {
 
   return (
     <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        backgroundColor: 'rgba(15, 23, 42, 0.65)',
-        backdropFilter: 'blur(4px)',
-        zIndex: 9999,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '16px',
-      }}
+      className="modal-overlay"
       onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="qris-modal-title"
     >
       <div
-        style={{
-          backgroundColor: 'var(--bg-surface, #FBF7EF)',
-          border: '1.5px solid var(--color-border, #D5C7B2)',
-          borderRadius: '16px',
-          width: '100%',
-          maxWidth: '460px',
-          maxHeight: '90vh',
-          overflowY: 'auto',
-          boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.25)',
-          display: 'flex',
-          flexDirection: 'column',
-        }}
+        className="modal-content-card modal-content-card--md modal-content-card--flush"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '16px 20px',
-            borderBottom: '1px solid var(--color-border, #D5C7B2)',
-            backgroundColor: 'var(--brand-navy, #1B3B64)',
-            color: '#FFFFFF',
-            borderTopLeftRadius: '14px',
-            borderTopRightRadius: '14px',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div
-              style={{
-                width: '32px',
-                height: '32px',
-                borderRadius: '8px',
-                backgroundColor: 'rgba(255, 255, 255, 0.15)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <QrCode size={18} color="#FFFFFF" />
+        <div className="cashier-modal-header">
+          <div className="cashier-modal-title-group">
+            <div className="sales-header-icon" aria-hidden="true">
+              <QrCode size={18} />
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '15px', fontWeight: '700', fontFamily: 'inherit' }}>
+              <h3 id="qris-modal-title" className="cashier-modal-title">
                 Pengaturan QRIS Dagang
               </h3>
-              <span style={{ fontSize: '11px', opacity: 0.85 }}>
+              <span className="cashier-modal-subtitle">
                 Tampilkan barcode pembayaran di tiket pelanggan
               </span>
             </div>
@@ -224,49 +184,17 @@ export const QrisManagementModal = ({ isOpen, onClose, onSuccess }) => {
           <button
             type="button"
             onClick={onClose}
-            style={{
-              background: 'none',
-              border: 'none',
-              color: '#FFFFFF',
-              cursor: 'pointer',
-              padding: '4px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderRadius: '6px',
-              opacity: 0.8,
-            }}
+            className="cashier-modal-close-btn"
+            aria-label="Tutup modal QRIS"
           >
             <X size={18} />
           </button>
         </div>
 
         {/* Body Form */}
-        <form onSubmit={handleSave} style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <form onSubmit={handleSave} className="qris-form">
           {statusMessage && (
-            <div
-              style={{
-                padding: '10px 14px',
-                borderRadius: '8px',
-                fontSize: '12px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                backgroundColor:
-                  statusMessage.type === 'error'
-                    ? '#FEE2E2'
-                    : statusMessage.type === 'success'
-                    ? '#DCFCE7'
-                    : '#E0F2FE',
-                color:
-                  statusMessage.type === 'error'
-                    ? '#991B1B'
-                    : statusMessage.type === 'success'
-                    ? '#166534'
-                    : '#075985',
-                border: '1px solid currentColor',
-              }}
-            >
+            <div className={`qris-status-banner ${statusMessage.type}`} role="status">
               {statusMessage.type === 'error' ? (
                 <AlertCircle size={15} />
               ) : (
@@ -277,126 +205,55 @@ export const QrisManagementModal = ({ isOpen, onClose, onSuccess }) => {
           )}
 
           {/* Merchant Name Field */}
-          <div>
-            <label
-              style={{
-                display: 'block',
-                fontSize: '12px',
-                fontWeight: '700',
-                color: 'var(--text-primary, #1E1915)',
-                marginBottom: '6px',
-              }}
-            >
+          <div className="form-group">
+            <label htmlFor="qris-merchant-name" className="form-label">
               Nama Toko / Akun QRIS
             </label>
             <input
+              id="qris-merchant-name"
               type="text"
+              className="form-input"
               value={merchantName}
               onChange={(e) => setMerchantName(e.target.value)}
               placeholder="Contoh: Angkringan Blue'sukan Kopi"
               required
-              style={{
-                width: '100%',
-                padding: '10px 12px',
-                borderRadius: '8px',
-                border: '1.5px solid var(--color-border, #D5C7B2)',
-                backgroundColor: '#FFFFFF',
-                fontSize: '13px',
-                color: 'var(--text-primary, #1E1915)',
-                outline: 'none',
-                boxSizing: 'border-box',
-              }}
             />
           </div>
 
           {/* QRIS Image Upload & Preview Box */}
-          <div>
-            <label
-              style={{
-                display: 'block',
-                fontSize: '12px',
-                fontWeight: '700',
-                color: 'var(--text-primary, #1E1915)',
-                marginBottom: '6px',
-              }}
-            >
+          <div className="form-group">
+            <label className="form-label">
               Foto / Barcode QRIS Resmi
             </label>
 
             {previewImage ? (
-              <div
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  gap: '12px',
-                  padding: '16px',
-                  backgroundColor: '#FFFFFF',
-                  borderRadius: '12px',
-                  border: '1.5px dashed var(--color-border, #D5C7B2)',
-                }}
-              >
-                <div
-                  style={{
-                    width: '200px',
-                    height: '200px',
-                    borderRadius: '8px',
-                    overflow: 'hidden',
-                    border: '1px solid var(--color-border, #D5C7B2)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    backgroundColor: '#FAFAFA',
-                  }}
-                >
+              <div className="qris-preview-box">
+                <div className="qris-preview-white-frame">
                   <img
                     src={previewImage}
                     alt="Preview QRIS"
-                    style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                    className="qris-preview-img"
                     loading="lazy"
                     decoding="async"
                   />
                 </div>
 
-                <div style={{ display: 'flex', gap: '8px', width: '100%', justifyContent: 'center' }}>
+                <div className="qris-preview-actions">
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    style={{
-                      padding: '7px 14px',
-                      fontSize: '12px',
-                      fontWeight: '600',
-                      borderRadius: '8px',
-                      border: '1px solid var(--color-border, #D5C7B2)',
-                      backgroundColor: '#FFFFFF',
-                      cursor: 'pointer',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                    }}
+                    className="qris-action-btn"
                   >
-                    <Upload size={13} />
+                    <Upload size={14} />
                     <span>Ganti Foto</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={handleDeleteImage}
-                    style={{
-                      padding: '7px 14px',
-                      fontSize: '12px',
-                      fontWeight: '600',
-                      borderRadius: '8px',
-                      border: '1px solid #FCA5A5',
-                      backgroundColor: '#FEF2F2',
-                      color: '#B91C1C',
-                      cursor: 'pointer',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                    }}
+                    className="qris-action-btn danger"
                   >
-                    <Trash2 size={13} />
+                    <Trash2 size={14} />
                     <span>Hapus</span>
                   </button>
                 </div>
@@ -404,39 +261,24 @@ export const QrisManagementModal = ({ isOpen, onClose, onSuccess }) => {
             ) : (
               <div
                 onClick={() => fileInputRef.current?.click()}
-                style={{
-                  border: '2px dashed var(--color-border, #D5C7B2)',
-                  borderRadius: '12px',
-                  padding: '28px 16px',
-                  textAlign: 'center',
-                  backgroundColor: 'rgba(255, 255, 255, 0.7)',
-                  cursor: 'pointer',
-                  transition: 'border-color 0.2s',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  gap: '8px',
+                className="qris-upload-dropzone"
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    fileInputRef.current?.click();
+                  }
                 }}
               >
-                <div
-                  style={{
-                    width: '42px',
-                    height: '42px',
-                    borderRadius: '50%',
-                    backgroundColor: 'rgba(27, 59, 100, 0.08)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: 'var(--brand-navy, #1B3B64)',
-                  }}
-                >
+                <div className="qris-upload-icon" aria-hidden="true">
                   <ImageIcon size={20} />
                 </div>
                 <div>
-                  <span style={{ fontSize: '13px', fontWeight: '700', color: 'var(--brand-navy, #1B3B64)' }}>
+                  <span className="qris-upload-title">
                     Pilih File QRIS (Galeri / Foto)
                   </span>
-                  <p style={{ margin: '4px 0 0', fontSize: '11px', color: 'var(--text-secondary, #5A4D41)' }}>
+                  <p className="qris-upload-sub">
                     Mendukung JPG, PNG, WebP • Otomatis dikompresi &lt; 300KB
                   </p>
                 </div>
@@ -447,28 +289,18 @@ export const QrisManagementModal = ({ isOpen, onClose, onSuccess }) => {
               ref={fileInputRef}
               type="file"
               accept="image/*"
-              style={{ display: 'none' }}
+              className="qris-hidden-input"
               onChange={handleFileChange}
             />
           </div>
 
           {/* Action Buttons */}
-          <div style={{ display: 'flex', gap: '10px', marginTop: '10px' }}>
+          <div className="qris-footer-actions">
             <button
               type="button"
               onClick={onClose}
               disabled={isSaving}
-              style={{
-                flex: 1,
-                padding: '11px 16px',
-                borderRadius: '8px',
-                border: '1.5px solid var(--color-border, #D5C7B2)',
-                backgroundColor: '#FFFFFF',
-                fontSize: '13px',
-                fontWeight: '700',
-                color: 'var(--text-secondary, #5A4D41)',
-                cursor: 'pointer',
-              }}
+              className="btn-secondary btn-modal-close-full"
             >
               Batal
             </button>
@@ -476,31 +308,16 @@ export const QrisManagementModal = ({ isOpen, onClose, onSuccess }) => {
             <button
               type="submit"
               disabled={isSaving || isLoading}
-              style={{
-                flex: 2,
-                padding: '11px 16px',
-                borderRadius: '8px',
-                border: 'none',
-                backgroundColor: 'var(--accent-amber, #C96A2B)',
-                fontSize: '13px',
-                fontWeight: '700',
-                color: '#FFFFFF',
-                cursor: isSaving || isLoading ? 'not-allowed' : 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                boxShadow: '0 2px 4px rgba(201, 106, 43, 0.3)',
-              }}
+              className="btn-primary btn-qris-save"
             >
               {isSaving ? (
                 <>
-                  <RefreshCw size={14} className="animate-spin" />
+                  <RefreshCw size={15} className="animate-spin" />
                   <span>Menyimpan...</span>
                 </>
               ) : (
                 <>
-                  <Check size={15} />
+                  <Check size={16} />
                   <span>Simpan Pengaturan QRIS</span>
                 </>
               )}

@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useRef } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   Plus,
   Search,
@@ -7,13 +7,8 @@ import {
   CheckCircle2,
   XCircle,
   AlertTriangle,
-  Sparkles,
   Minus,
-  Coffee,
   Tag,
-  FolderPlus,
-  X,
-  AlertCircle,
 } from 'lucide-react';
 import { formatRupiah } from '../utils/formatters';
 import { MenuFormModal } from './MenuFormModal';
@@ -176,7 +171,7 @@ export const MenuManagement = ({ menus, categories = [], onRefreshMenus }) => {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '16px 20px 40px' }}>
+    <div className="menu-mgmt-container">
       {/* Toast */}
       {toastMsg && (
         <div className="toast-container">
@@ -197,7 +192,7 @@ export const MenuManagement = ({ menus, categories = [], onRefreshMenus }) => {
           <span className="pos-metric-value">{stats.available}</span>
         </div>
         <div className="pos-metric-card waiting-metric">
-          <span className="pos-metric-label">Stok Habis / Nonaktif</span>
+          <span className="pos-metric-label">Habis / Nonaktif</span>
           <span className="pos-metric-value">{stats.outOfStock}</span>
         </div>
       </div>
@@ -206,7 +201,7 @@ export const MenuManagement = ({ menus, categories = [], onRefreshMenus }) => {
       <div className="category-manager-card">
         <div className="category-manager-header">
           <div className="category-manager-title">
-            <Tag size={16} />
+            <Tag size={16} aria-hidden="true" />
             <span>
               {editingCategory
                 ? `Edit Kategori: "${editingCategory.name}"`
@@ -214,36 +209,33 @@ export const MenuManagement = ({ menus, categories = [], onRefreshMenus }) => {
             </span>
           </div>
 
-          <form onSubmit={handleCategorySubmit} className="category-add-form" style={{ flexWrap: 'wrap', gap: '10px' }}>
-            <div style={{ display: 'flex', gap: '8px', flex: '1 1 200px', minWidth: '180px' }}>
+          <form onSubmit={handleCategorySubmit} className="category-add-form">
+            <div className="category-add-input-wrap">
               <input
                 type="text"
                 className="category-add-input"
-                placeholder="Nama kategori (contoh: Pastry, Dessert)..."
+                placeholder="Nama kategori (mis. Pastry, Dessert)..."
                 value={newCategoryName}
                 onChange={(e) => setNewCategoryName(e.target.value)}
                 disabled={isAddingCategory}
-                style={{ flex: 1 }}
                 required
               />
             </div>
 
-            <div style={{ display: 'flex', gap: '6px' }}>
+            <div className="category-add-actions">
               <button
                 type="submit"
-                className="btn-primary"
-                style={{ width: 'auto', padding: '8px 14px', fontSize: '12px' }}
+                className="btn-primary category-add-btn"
                 disabled={isAddingCategory || !newCategoryName.trim()}
               >
-                <Plus size={14} />
+                <Plus size={15} />
                 <span>{isAddingCategory ? 'Menyimpan...' : editingCategory ? 'Simpan' : 'Tambah'}</span>
               </button>
 
               {editingCategory && (
                 <button
                   type="button"
-                  className="btn-secondary"
-                  style={{ width: 'auto', padding: '8px 12px', fontSize: '12px' }}
+                  className="btn-secondary category-add-btn"
                   onClick={handleCancelCategoryEdit}
                 >
                   Batal
@@ -254,35 +246,36 @@ export const MenuManagement = ({ menus, categories = [], onRefreshMenus }) => {
         </div>
 
         {/* Category List */}
-        <div className="category-chips-list" style={{ marginTop: '10px' }}>
+        <div className="category-chips-list">
           {categories
             .filter((c) => c.id !== 'all')
             .map((cat) => {
               const count = menus.filter((m) => m.category_id === cat.id).length;
               return (
-                <div key={cat.id} className="category-chip-item" style={{ gap: '8px' }}>
+                <div key={cat.id} className="category-chip-item">
                   <span>{cat.name}</span>
                   <span className="category-chip-count">{count} menu</span>
 
                   {/* Edit button */}
                   <button
                     type="button"
-                    className="category-chip-del-btn"
+                    className="category-chip-action-btn edit"
                     onClick={() => handleStartEditCategory(cat)}
                     title={`Edit kategori ${cat.name}`}
-                    style={{ color: 'var(--color-primary)' }}
+                    aria-label={`Edit kategori ${cat.name}`}
                   >
-                    <Edit2 size={12} />
+                    <Edit2 size={14} />
                   </button>
 
                   {/* Delete button */}
                   <button
                     type="button"
-                    className="category-chip-del-btn"
+                    className="category-chip-action-btn delete"
                     onClick={() => handleDeleteCategory(cat.id, cat.name)}
                     title={`Hapus kategori ${cat.name}`}
+                    aria-label={`Hapus kategori ${cat.name}`}
                   >
-                    <Trash2 size={12} />
+                    <Trash2 size={14} />
                   </button>
                 </div>
               );
@@ -291,25 +284,14 @@ export const MenuManagement = ({ menus, categories = [], onRefreshMenus }) => {
       </div>
 
       {/* Action Header & Search */}
-      <div
-        style={{
-          backgroundColor: 'var(--color-white)',
-          padding: '16px',
-          borderRadius: 'var(--radius-lg)',
-          border: '1px solid var(--color-border)',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '12px',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
-          <h2 style={{ fontSize: '17px', fontWeight: '800', color: 'var(--color-primary)' }}>
-            Katalog & Manajemen Stok Menu
+      <div className="menu-mgmt-catalog-box">
+        <div className="menu-mgmt-catalog-header">
+          <h2 className="menu-mgmt-catalog-title">
+            Katalog &amp; Manajemen Stok Menu
           </h2>
           <button
             type="button"
-            className="btn-primary"
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 16px', fontSize: '13px', width: 'auto' }}
+            className="btn-primary menu-mgmt-add-btn"
             onClick={handleOpenAddModal}
           >
             <Plus size={16} />
@@ -319,13 +301,14 @@ export const MenuManagement = ({ menus, categories = [], onRefreshMenus }) => {
 
         {/* Search & Category Tabs */}
         <div className="pos-search-wrapper">
-          <Search size={15} className="pos-search-icon" />
+          <Search size={16} className="pos-search-icon" aria-hidden="true" />
           <input
             type="text"
             className="pos-search-input"
             placeholder="Cari nama menu atau deskripsi..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
+            aria-label="Cari menu"
           />
         </div>
 
@@ -344,121 +327,72 @@ export const MenuManagement = ({ menus, categories = [], onRefreshMenus }) => {
       </div>
 
       {/* Menu Table / List */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+      <div className="menu-mgmt-list">
         {filteredMenus.map((menu) => {
-          const isOutOfStock = menu.stock === 0 || !menu.is_available;
-
           return (
-            <div
-              key={menu.id}
-              style={{
-                backgroundColor: 'var(--color-white)',
-                borderRadius: 'var(--radius-lg)',
-                border: '1px solid var(--color-border)',
-                padding: '14px 16px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '14px',
-                flexWrap: 'wrap',
-                boxShadow: 'var(--shadow-xs)',
-              }}
-            >
+            <div key={menu.id} className="menu-mgmt-card">
               {/* Left Info */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: '1 1 240px', minWidth: '200px' }}>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <strong style={{ fontSize: '14px', color: 'var(--color-text-main)' }}>{menu.name}</strong>
-                    {menu.is_popular && (
-                      <span
-                        style={{
-                          fontSize: '10px',
-                          fontWeight: '800',
-                          backgroundColor: '#FEF3C7',
-                          color: '#B45309',
-                          padding: '1px 6px',
-                          borderRadius: 'var(--radius-pill)',
-                        }}
-                      >
-                        Favorit
-                      </span>
-                    )}
-                  </div>
-                  <span style={{ fontSize: '11.5px', color: 'var(--color-slate)' }}>
-                    {menu.category_name || menu.category_id}
-                  </span>
-                  <span style={{ fontSize: '13px', fontWeight: '800', color: 'var(--color-primary)' }}>
-                    {formatRupiah(menu.price)}
-                  </span>
+              <div className="menu-mgmt-item-info">
+                <div className="menu-mgmt-item-title-row">
+                  <strong className="menu-mgmt-item-name">{menu.name}</strong>
+                  {menu.is_popular && (
+                    <span className="menu-mgmt-popular-badge">
+                      Favorit
+                    </span>
+                  )}
                 </div>
+                <span className="menu-mgmt-item-cat">
+                  {menu.category_name || menu.category_id}
+                </span>
+                <span className="menu-mgmt-item-price">
+                  {formatRupiah(menu.price)}
+                </span>
               </div>
 
               {/* Center Quick Stock Editor */}
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  backgroundColor: 'var(--color-bg)',
-                  padding: '6px 10px',
-                  borderRadius: 'var(--radius-pill)',
-                  border: '1px solid var(--color-border)',
-                }}
-              >
-                <span style={{ fontSize: '11px', fontWeight: '700', color: 'var(--color-slate)' }}>Stok:</span>
+              <div className="menu-mgmt-stock-box">
+                <span className="menu-mgmt-stock-label">Stok:</span>
                 <div className="cart-stepper">
                   <button
                     type="button"
                     className="cart-stepper-btn"
                     onClick={() => handleQuickStock(menu.id, -1)}
                     disabled={menu.stock <= 0}
-                    aria-label="Kurangi stok"
+                    aria-label={`Kurangi stok ${menu.name}`}
                   >
-                    <Minus size={12} />
+                    <Minus size={14} />
                   </button>
-                  <span className="cart-stepper-qty" style={{ minWidth: '24px' }}>
+                  <span className="cart-stepper-qty">
                     {menu.stock}
                   </span>
                   <button
                     type="button"
                     className="cart-stepper-btn"
                     onClick={() => handleQuickStock(menu.id, 1)}
-                    aria-label="Tambah stok"
+                    aria-label={`Tambah stok ${menu.name}`}
                   >
-                    <Plus size={12} />
+                    <Plus size={14} />
                   </button>
                 </div>
               </div>
 
               {/* Right Status Switch & Action Buttons */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div className="menu-mgmt-actions">
                 {/* Availability Toggle button */}
                 <button
                   type="button"
-                  style={{
-                    fontSize: '11.5px',
-                    fontWeight: '700',
-                    padding: '5px 10px',
-                    borderRadius: 'var(--radius-pill)',
-                    border: 'none',
-                    backgroundColor: menu.is_available && menu.stock > 0 ? '#D1FAE5' : '#FEE2E2',
-                    color: menu.is_available && menu.stock > 0 ? '#065F46' : '#991B1B',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                  }}
+                  className={`menu-mgmt-avail-btn ${menu.is_available && menu.stock > 0 ? 'is-available' : 'is-unavailable'}`}
                   onClick={() => handleToggleAvailability(menu.id)}
                   title="Klik untuk mengubah status aktif/nonaktif"
                 >
                   {menu.is_available && menu.stock > 0 ? (
                     <>
-                      <CheckCircle2 size={12} />
+                      <CheckCircle2 size={14} />
                       <span>Aktif</span>
                     </>
                   ) : (
                     <>
-                      <XCircle size={12} />
+                      <XCircle size={14} />
                       <span>{menu.stock === 0 ? 'Habis' : 'Nonaktif'}</span>
                     </>
                   )}
@@ -467,39 +401,23 @@ export const MenuManagement = ({ menus, categories = [], onRefreshMenus }) => {
                 {/* Edit Button */}
                 <button
                   type="button"
-                  style={{
-                    background: 'var(--color-bg)',
-                    border: '1px solid var(--color-border)',
-                    padding: '6px 8px',
-                    borderRadius: 'var(--radius-sm)',
-                    color: 'var(--color-primary)',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                  }}
+                  className="menu-mgmt-icon-btn"
                   onClick={() => handleOpenEditModal(menu)}
                   title="Edit menu"
+                  aria-label={`Edit menu ${menu.name}`}
                 >
-                  <Edit2 size={14} />
+                  <Edit2 size={16} />
                 </button>
 
                 {/* Delete Button */}
                 <button
                   type="button"
-                  style={{
-                    background: 'var(--color-bg)',
-                    border: '1px solid var(--color-border)',
-                    padding: '6px 8px',
-                    borderRadius: 'var(--radius-sm)',
-                    color: 'var(--color-danger)',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                  }}
+                  className="menu-mgmt-icon-btn danger"
                   onClick={() => setDeleteTargetMenu(menu)}
                   title="Hapus menu"
+                  aria-label={`Hapus menu ${menu.name}`}
                 >
-                  <Trash2 size={14} />
+                  <Trash2 size={16} />
                 </button>
               </div>
             </div>
@@ -518,52 +436,30 @@ export const MenuManagement = ({ menus, categories = [], onRefreshMenus }) => {
 
       {/* Delete Confirmation Modal */}
       {deleteTargetMenu && (
-        <div className="modal-overlay" onClick={() => setDeleteTargetMenu(null)} role="dialog" aria-modal="true">
-          <div className="modal-content-card" style={{ maxWidth: '380px' }} onClick={(e) => e.stopPropagation()}>
-            <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
-              <div
-                style={{
-                  width: '48px',
-                  height: '48px',
-                  borderRadius: '50%',
-                  backgroundColor: '#FEE2E2',
-                  color: 'var(--color-danger)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
+        <div className="modal-overlay" onClick={() => setDeleteTargetMenu(null)} role="dialog" aria-modal="true" aria-labelledby="delete-menu-title">
+          <div className="modal-content-card" onClick={(e) => e.stopPropagation()}>
+            <div className="delete-confirm-body">
+              <div className="delete-confirm-icon" aria-hidden="true">
                 <AlertTriangle size={24} />
               </div>
-              <h3 style={{ fontSize: '16px', fontWeight: '800', color: 'var(--color-text-main)' }}>
+              <h3 id="delete-menu-title" className="delete-confirm-title">
                 Hapus Menu "{deleteTargetMenu.name}"?
               </h3>
-              <p style={{ fontSize: '13px', color: 'var(--color-text-muted)', lineHeight: '1.4' }}>
+              <p className="delete-confirm-desc">
                 Menu ini akan dihapus dari daftar katalog pelanggan dan tidak dapat dipesan lagi.
               </p>
 
-              <div style={{ display: 'flex', gap: '10px', width: '100%', marginTop: '10px' }}>
+              <div className="delete-confirm-actions">
                 <button
                   type="button"
                   className="btn-secondary"
-                  style={{ flex: 1 }}
                   onClick={() => setDeleteTargetMenu(null)}
                 >
                   Batal
                 </button>
                 <button
                   type="button"
-                  style={{
-                    flex: 1,
-                    backgroundColor: 'var(--color-danger)',
-                    color: 'var(--color-white)',
-                    border: 'none',
-                    borderRadius: 'var(--radius-pill)',
-                    fontWeight: '700',
-                    fontSize: '14px',
-                    cursor: 'pointer',
-                    padding: '10px',
-                  }}
+                  className="btn-danger-pill"
                   onClick={handleConfirmDelete}
                 >
                   Ya, Hapus
