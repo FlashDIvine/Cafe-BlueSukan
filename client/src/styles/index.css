@@ -285,8 +285,24 @@ button:active, .btn-interactive:active {
   margin: 0 auto;
   overflow-x: hidden;
   box-sizing: border-box;
-  padding-bottom: 96px;
+  padding-bottom: calc(168px + env(safe-area-inset-bottom, 0px));
   background-color: var(--paper);
+}
+
+.app-container:has(+ .bottom-dock:empty) {
+  padding-bottom: 48px;
+}
+
+.app-container:has(+ .bottom-dock > :only-child) {
+  padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+}
+
+.antislop-home-page:has(+ .bottom-dock > :only-child) .footer-body {
+  padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+}
+
+.antislop-home-page:has(+ .bottom-dock > :nth-child(2)) .footer-body {
+  padding-bottom: calc(172px + env(safe-area-inset-bottom, 0px));
 }
 
 /* Toast Notification (antislop tactile style) */

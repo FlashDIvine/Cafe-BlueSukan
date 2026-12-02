@@ -231,7 +231,7 @@ export const OrderTicket = ({ order, onBackToMenu, onGoHome, onClose, onCancelOr
         </div>
         <div className="nota-table-row">
           <span className="navbar-pill-btn nota-table-pill">
-            Meja {formatLocationDisplay(activeData?.table_number)}
+            {formatLocationDisplay(activeData?.table_number)}
           </span>
           <span className="nota-customer-name">
             {activeData?.customer_name || 'Pelanggan'}
@@ -447,7 +447,7 @@ export const OrderTicket = ({ order, onBackToMenu, onGoHome, onClose, onCancelOr
           className="btn-all-menus btn-nota-menu"
           onClick={onBackToMenu}
         >
-          Kembali ke Menu
+          Kembali ke menu
         </button>
 
         {isCanCancel && (

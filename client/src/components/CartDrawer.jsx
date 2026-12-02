@@ -116,7 +116,7 @@ export const CartDrawer = ({ isOpen, onClose, onProceedToCheckout }) => {
 
           <div className="drawer-header-right">
             <span className="navbar-pill-btn drawer-table-chip">
-              Meja {formatLocationDisplay(tableNumber)}
+              {formatLocationDisplay(tableNumber)}
             </span>
             <button
               type="button"

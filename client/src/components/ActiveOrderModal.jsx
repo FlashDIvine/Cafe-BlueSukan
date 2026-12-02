@@ -143,7 +143,7 @@ export const ActiveOrderModal = ({
                       <div className="sheet-item-left">
                         <span className="sheet-item-code">{displayCode}</span>
                         <span className="sheet-item-meta">
-                          Meja {formatLocationDisplay(ord.table_number)}
+                          {formatLocationDisplay(ord.table_number)}
                           {ord.customer_name ? ` • ${ord.customer_name}` : ''}
                         </span>
                       </div>
