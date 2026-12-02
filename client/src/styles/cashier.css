@@ -1,258 +1,289 @@
 /* ==========================================================================
-   Cashier POS Dashboard & Order Management Styles
+   Cashier POS Dashboard & Order Management Styles (Vintage Tactile)
+   Tokens: --paper, --soft, --ink, --muted, --blue, --on-blue, --sun, --on-sun, --red, --ok
    ========================================================================== */
-
-/* Top Mode Switcher Bar — removed, cashier accessed via #cashier URL only */
-
 
 /* Cashier Container */
 .cashier-dashboard-container {
   min-height: 100vh;
-  background-color: #F1F5F9;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-body);
   display: flex;
   flex-direction: column;
-  color: var(--color-text-main);
-  animation: fadeInCashier 0.25s ease-out;
 }
 
-@keyframes fadeInCashier {
-  from { opacity: 0; }
-}
-
-/* POS Header */
+/* ─── 1. POS Header (Biru Enamel + Aksen Kuning) ──────────────────────────── */
 .pos-header {
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
-  color: var(--color-white);
-  padding: 16px 20px;
+  background-color: var(--blue);
+  color: var(--on-blue);
+  border-bottom: 3px solid var(--sun);
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  box-shadow: var(--shadow-md);
+  gap: 12px;
+  box-shadow: 0 4px 16px rgba(58, 36, 24, 0.14);
 }
 
 .pos-header-top-row {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
 }
 
 .pos-brand-wrap {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
 }
 
 .pos-brand-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.18);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: var(--sun);
+  color: var(--on-sun);
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  border: 1.5px solid var(--ink);
+}
+
+.pos-brand-text {
+  min-width: 0;
 }
 
 .pos-brand-text h1 {
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--color-white);
-  line-height: 1.2;
+  font-family: var(--f-display);
+  font-size: clamp(1.12rem, 4.2vw, 1.38rem);
+  font-weight: 400;
+  color: var(--on-blue);
+  line-height: 1.15;
+  transform: none;
+  display: block;
+  margin: 0;
 }
 
 .pos-brand-text span {
-  font-size: 11.5px;
-  color: var(--color-sky-dark);
-  font-weight: 600;
+  display: block;
+  font-size: 0.78rem;
+  color: var(--on-blue);
+  opacity: 0.85;
+  font-weight: 500;
 }
 
 .pos-header-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
 
 .pos-live-pill {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(37, 99, 235, 0.25);
-  border: 1px solid rgba(37, 99, 235, 0.5);
-  color: #DBEAFE;
-  font-size: 12px;
+  background-color: rgba(247, 239, 221, 0.14);
+  border: 1px solid rgba(247, 239, 221, 0.32);
+  color: var(--on-blue);
+  font-size: 0.78rem;
   font-weight: 700;
-  padding: 4px 10px;
+  padding: 6px 12px;
+  min-height: 36px;
   border-radius: var(--radius-pill);
 }
 
+.pos-live-pill .status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--sun);
+  flex-shrink: 0;
+}
+
+.pos-btn-action,
 .pos-btn-refresh {
-  background: rgba(255, 255, 255, 0.15);
-  border: none;
-  color: var(--color-white);
+  background-color: rgba(247, 239, 221, 0.14);
+  border: 1px solid rgba(247, 239, 221, 0.3);
+  color: var(--on-blue);
   border-radius: var(--radius-pill);
-  padding: 6px 12px;
-  font-family: inherit;
-  font-size: 12px;
+  padding: 8px 14px;
+  min-height: 44px;
+  font-family: var(--f-body);
+  font-size: 0.82rem;
   font-weight: 700;
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   cursor: pointer;
-  transition: all var(--transition-fast);
 }
 
+.pos-btn-action:hover,
 .pos-btn-refresh:hover {
-  background: rgba(255, 255, 255, 0.25);
-}
-
-.pos-btn-action {
-  background: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: var(--color-white);
-  border-radius: var(--radius-pill);
-  padding: 6px 12px;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-
-.pos-btn-action:hover {
-  background: rgba(255, 255, 255, 0.25);
-  transform: translateY(-1px);
+  background-color: rgba(247, 239, 221, 0.25);
 }
 
 .pos-btn-sound.active {
-  background: rgba(16, 185, 129, 0.28);
-  border-color: rgba(16, 185, 129, 0.6);
-  color: #D1FAE5;
+  background-color: var(--sun);
+  border-color: var(--ink);
+  color: var(--on-sun);
+}
+
+.pos-btn-sound.active:hover {
+  background-color: #D59B2E;
 }
 
 .pos-btn-summary {
-  background: rgba(59, 130, 246, 0.28);
-  border-color: rgba(59, 130, 246, 0.6);
-  color: #DBEAFE;
+  background-color: var(--paper);
+  border-color: var(--ink);
+  color: var(--ink);
 }
 
 .pos-btn-summary:hover {
-  background: rgba(59, 130, 246, 0.45);
+  background-color: var(--soft);
 }
 
-/* Metric summary stats */
+.pos-btn-qris {
+  background-color: rgba(247, 239, 221, 0.16);
+  border-color: rgba(247, 239, 221, 0.36);
+  color: var(--on-blue);
+}
+
+.pos-btn-action:focus-visible,
+.pos-btn-refresh:focus-visible,
+.pos-subnav-btn:focus-visible,
+.pos-tab-btn:focus-visible,
+.btn-card-quick-confirm:focus-visible,
+.btn-ring-customer:focus-visible,
+.btn-complete-order:focus-visible,
+.btn-open-order:focus-visible,
+.pos-btn-expand-history:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+
+/* POS Sub-Navigation Tabs */
+.pos-subnav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-top: 1px dashed rgba(247, 239, 221, 0.3);
+  padding-top: 12px;
+}
+
+.pos-subnav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(247, 239, 221, 0.28);
+  font-family: var(--f-body);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  background-color: rgba(247, 239, 221, 0.12);
+  color: var(--on-blue);
+}
+
+.pos-subnav-btn:hover {
+  background-color: rgba(247, 239, 221, 0.22);
+}
+
+.pos-subnav-btn.active {
+  background-color: var(--sun);
+  color: var(--on-sun);
+  border-color: var(--ink);
+}
+
+/* ─── 2. Controls Bar: Metrics, Search, Status Tabs ───────────────────────── */
+.pos-controls-bar {
+  padding: 12px 16px;
+  background-color: var(--soft);
+  border-bottom: 2px dotted rgba(58, 36, 24, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .pos-metrics-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
 }
 
 .pos-metric-card {
-  border-radius: var(--radius-lg);
-  padding: 12px 16px;
+  border-radius: var(--radius-card, 1.2rem);
+  padding: 10px 10px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  box-shadow: var(--shadow-xs);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-.pos-metric-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
-}
-
-/* Card 1: Perlu Pembayaran (Warning Yellow) */
-.pos-metric-card.waiting-metric,
-.pos-metric-card.highlight {
-  background-color: #FEF3C7;
-  border: 1.5px solid #FCD34D;
-}
-
-.pos-metric-card.waiting-metric .pos-metric-label,
-.pos-metric-card.highlight .pos-metric-label {
-  font-size: 11.5px;
-  font-weight: 700;
-  color: #92400E;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-
-.pos-metric-card.waiting-metric .pos-metric-value,
-.pos-metric-card.highlight .pos-metric-value {
-  font-size: 22px;
-  font-weight: 800;
-  color: #78350F;
-}
-
-/* Card 2: Sedang Diproses (Soft Blue) */
-.pos-metric-card.processing-metric,
-.pos-metric-card.menu-available-metric {
-  background-color: #E0F2FE;
-  border: 1.5px solid #7DD3FC;
-}
-
-.pos-metric-card.processing-metric .pos-metric-label,
-.pos-metric-card.menu-available-metric .pos-metric-label {
-  font-size: 11.5px;
-  font-weight: 700;
-  color: #0369A1;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-
-.pos-metric-card.processing-metric .pos-metric-value,
-.pos-metric-card.menu-available-metric .pos-metric-value {
-  font-size: 22px;
-  font-weight: 800;
-  color: #0F3E7D;
-}
-
-/* Card 3: Total Hari Ini / Default (Royal Blue Accent) */
-.pos-metric-card.total-metric,
-.pos-metric-card.menu-total-metric {
-  background-color: #EFF6FF;
-  border: 1.5px solid #BFDBFE;
-}
-
-.pos-metric-card.total-metric .pos-metric-label,
-.pos-metric-card.menu-total-metric .pos-metric-label {
-  font-size: 11.5px;
-  font-weight: 700;
-  color: #1E40AF;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-
-.pos-metric-card.total-metric .pos-metric-value,
-.pos-metric-card.menu-total-metric .pos-metric-value {
-  font-size: 22px;
-  font-weight: 800;
-  color: #1E3A8A;
+  gap: 2px;
+  border: 1.5px solid rgba(58, 36, 24, 0.16);
+  background-color: var(--paper);
+  box-shadow: 0 2px 6px rgba(58, 36, 24, 0.06);
+  min-width: 0;
 }
 
 .pos-metric-label {
-  font-size: 11.5px;
+  font-family: var(--f-body);
+  font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .pos-metric-value {
-  font-size: 22px;
-  font-weight: 800;
+  font-family: var(--f-display);
+  font-size: clamp(1.3rem, 4.8vw, 1.7rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Search and Filters */
-.pos-controls-bar {
-  padding: 14px 20px;
-  background-color: var(--color-white);
-  border-bottom: 1px solid var(--color-border);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+/* Card 1: Perlu Bayar / Stok Habis */
+.pos-metric-card.waiting-metric,
+.pos-metric-card.highlight {
+  background-color: var(--sun);
+  border-color: var(--ink);
+}
+
+.pos-metric-card.waiting-metric .pos-metric-label,
+.pos-metric-card.highlight .pos-metric-label,
+.pos-metric-card.waiting-metric .pos-metric-value,
+.pos-metric-card.highlight .pos-metric-value {
+  color: var(--on-sun);
+}
+
+/* Card 2: Sedang Diproses / Menu Tersedia */
+.pos-metric-card.processing-metric,
+.pos-metric-card.menu-available-metric {
+  background-color: var(--paper);
+  border-color: var(--blue);
+}
+
+.pos-metric-card.processing-metric .pos-metric-label,
+.pos-metric-card.menu-available-metric .pos-metric-label,
+.pos-metric-card.processing-metric .pos-metric-value,
+.pos-metric-card.menu-available-metric .pos-metric-value {
+  color: var(--blue);
+}
+
+/* Card 3: Total Hari Ini / Total Menu */
+.pos-metric-card.total-metric,
+.pos-metric-card.menu-total-metric {
+  background-color: var(--paper);
+  border-color: rgba(58, 36, 24, 0.22);
 }
 
 .pos-search-wrapper {
@@ -264,77 +295,91 @@
   left: 12px;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--color-slate-light);
+  color: var(--muted);
+  pointer-events: none;
 }
 
 .pos-search-input {
   width: 100%;
-  padding: 10px 12px 10px 38px;
-  border-radius: var(--radius-md);
-  border: 1.5px solid var(--color-border);
-  font-family: inherit;
-  font-size: 13.5px;
+  min-height: 44px;
+  padding: 10px 14px 10px 38px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(58, 36, 24, 0.2);
+  font-family: var(--f-body);
+  font-size: 0.92rem;
   outline: none;
-  background-color: var(--color-bg);
-  transition: all var(--transition-fast);
+  background-color: var(--paper);
+  color: var(--ink);
+  box-sizing: border-box;
+}
+
+.pos-search-input::placeholder {
+  color: var(--muted);
 }
 
 .pos-search-input:focus {
-  border-color: var(--color-accent);
-  background-color: var(--color-white);
-  box-shadow: 0 0 0 3px var(--color-sky);
+  border-color: var(--blue);
+  outline: 3px solid var(--sun);
+  outline-offset: 1px;
 }
 
 .pos-tab-filter-list {
   display: flex;
   gap: 8px;
   overflow-x: auto;
+  padding-bottom: 2px;
 }
 
 .pos-tab-btn {
   flex-shrink: 0;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 14px;
+  padding: 8px 14px;
+  min-height: 44px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--color-border);
-  background-color: var(--color-white);
-  color: var(--color-slate);
-  font-family: inherit;
-  font-size: 12.5px;
+  border: 1.5px solid rgba(58, 36, 24, 0.18);
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 0.84rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all var(--transition-fast);
 }
 
 .pos-tab-btn:hover {
-  background-color: var(--color-sky);
-  color: var(--color-primary);
+  background-color: #EADCB8;
 }
 
 .pos-tab-btn.active {
-  background-color: var(--color-primary);
-  color: var(--color-white);
-  border-color: var(--color-primary);
+  background-color: var(--blue);
+  color: var(--on-blue);
+  border-color: var(--blue);
 }
 
 .pos-tab-badge {
-  font-size: 11px;
-  padding: 2px 6px;
+  font-size: 0.76rem;
+  padding: 2px 8px;
   border-radius: var(--radius-pill);
-  background-color: rgba(226, 232, 240, 0.8);
-  color: var(--color-slate);
+  background-color: var(--soft);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .pos-tab-btn.active .pos-tab-badge {
-  background-color: rgba(255, 255, 255, 0.25);
-  color: var(--color-white);
+  background-color: rgba(247, 239, 221, 0.22);
+  color: var(--on-blue);
 }
 
-/* Orders Grid */
+.pos-tab-badge.has-qris-claim {
+  background-color: var(--sun);
+  color: var(--on-sun);
+  font-weight: 700;
+}
+
+/* ─── 3. Orders Grid & Cards ──────────────────────────────────────────────── */
 .pos-orders-content {
-  padding: 16px 20px 40px;
+  padding: 14px 16px 40px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -342,42 +387,47 @@
 
 .pos-orders-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 14px;
+  grid-template-columns: 1fr;
+  gap: 12px;
 }
 
-/* Order Card */
 .pos-order-card {
-  background-color: var(--color-white);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border);
-  padding: 16px;
-  box-shadow: var(--shadow-sm);
+  background-color: var(--paper);
+  border-radius: var(--radius-card, 1.2rem);
+  border: 1.5px solid rgba(58, 36, 24, 0.2);
+  padding: 14px 16px;
+  box-shadow: 0 3px 10px rgba(58, 36, 24, 0.08);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+  gap: 10px;
   cursor: pointer;
+  box-sizing: border-box;
 }
 
 .pos-order-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--color-accent);
+  border-color: var(--blue);
+  box-shadow: 0 6px 16px rgba(58, 36, 24, 0.12);
 }
 
 .pos-order-card.waiting {
-  border-left: 4px solid #F59E0B;
+  border-left: 5px solid var(--sun);
 }
 
 .pos-order-card.processing {
-  border-left: 4px solid #2563EB;
+  border-left: 5px solid var(--blue);
 }
 
 .pos-order-card.cancelled {
-  border-left: 4px solid #EF4444;
-  opacity: 0.75;
+  border-left: 5px solid var(--red);
+  opacity: 0.78;
+}
+
+.pos-order-card.qris-claim {
+  border: 2px solid var(--ink);
+  border-left: 6px solid var(--sun);
+  background-color: #FFFDF5;
+  box-shadow: 0 0 0 2px rgba(230, 172, 60, 0.45), 0 6px 16px rgba(58, 36, 24, 0.12);
 }
 
 .pos-card-header {
@@ -390,173 +440,421 @@
 .pos-card-code-table {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pos-card-code-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 .pos-order-code {
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--color-primary);
+  font-family: var(--f-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.pos-order-paymethod-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid rgba(58, 36, 24, 0.18);
+}
+
+.pos-order-paymethod-chip.qris {
+  background-color: var(--sun);
+  color: var(--on-sun);
+}
+
+.pos-order-paymethod-chip.cash {
+  background-color: var(--soft);
+  color: var(--ink);
 }
 
 .pos-order-table-chip {
-  font-size: 12px;
+  font-size: 0.78rem;
   font-weight: 700;
-  color: var(--color-accent);
-  background-color: var(--color-sky);
-  padding: 2px 8px;
+  color: var(--ink);
+  background-color: var(--soft);
+  border: 1px solid rgba(58, 36, 24, 0.14);
+  padding: 2px 9px;
   border-radius: var(--radius-pill);
   width: fit-content;
 }
 
 .status-badge {
-  font-size: 11px;
+  font-size: 0.74rem;
   font-weight: 700;
-  padding: 4px 8px;
+  padding: 4px 10px;
   border-radius: var(--radius-pill);
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 4px;
+  flex-shrink: 0;
+  background-color: var(--soft);
+  color: var(--ink);
+  border: 1px solid rgba(58, 36, 24, 0.16);
 }
 
 .status-badge.waiting {
-  background-color: #FEF3C7;
-  color: #B45309;
+  background-color: var(--soft);
+  color: var(--ink);
+  border-color: var(--sun);
+}
+
+.status-badge.qris-claim {
+  background-color: var(--sun);
+  color: var(--on-sun);
+  border: 1.5px solid var(--ink);
 }
 
 .status-badge.processing {
-  background-color: #D1FAE5;
-  color: #065F46;
+  background-color: var(--blue);
+  color: var(--on-blue);
+  border-color: var(--blue);
 }
 
 .status-badge.cancelled {
-  background-color: #FEE2E2;
-  color: #991B1B;
+  background-color: var(--red);
+  color: #FFFFFF;
+  border-color: var(--red);
 }
 
 .pos-card-customer-row {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: 0.9rem;
   font-weight: 700;
-  color: var(--color-text-main);
+  color: var(--ink);
+}
+
+.pos-card-customer-icon {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.pos-card-paid-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--blue);
+  background-color: var(--soft);
+  border: 1px solid rgba(53, 96, 173, 0.25);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  width: fit-content;
 }
 
 .pos-card-notes-alert {
-  background-color: #FFFBEB;
-  border: 1px dashed #FCD34D;
-  padding: 6px 10px;
-  border-radius: var(--radius-sm);
-  font-size: 11.5px;
-  color: #92400E;
+  background-color: var(--soft);
+  border: 1.5px dashed rgba(58, 36, 24, 0.3);
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  color: var(--ink);
 }
 
 .pos-card-items-preview {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 12.5px;
-  color: var(--color-slate);
+  font-size: 0.86rem;
+  color: var(--ink);
 }
 
 .pos-card-item-line {
   display: flex;
   justify-content: space-between;
+  gap: 8px;
 }
 
+.pos-card-item-price {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pos-card-more-items {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Card Footer: Mobile-first 2 rows so Total & Action buttons never collide at 360px */
 .pos-card-footer {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-top: 1px solid var(--color-border);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  border-top: 2px dotted rgba(58, 36, 24, 0.22);
   padding-top: 10px;
-  margin-top: 4px;
+  margin-top: 2px;
+}
+
+.pos-card-total-wrap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .pos-card-price-label {
-  font-size: 11px;
-  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .pos-card-total-price {
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--color-primary);
+  font-family: var(--f-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
-.btn-open-order {
-  background-color: var(--color-sky);
-  color: var(--color-primary);
-  border: 1px solid var(--color-sky-dark);
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
+.pos-card-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
-  transition: all var(--transition-fast);
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.btn-open-order:hover {
-  background-color: var(--color-primary);
-  color: var(--color-white);
+.btn-card-quick-confirm,
+.btn-ring-customer,
+.btn-complete-order,
+.btn-open-order {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  font-family: var(--f-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 1 1 auto;
 }
 
 .btn-card-quick-confirm {
-  transition: all var(--transition-fast);
+  background-color: var(--ok);
+  border: none;
+  color: #FFFFFF;
+  box-shadow: 0 3px 8px rgba(46, 112, 72, 0.25);
 }
 
 .btn-card-quick-confirm:hover {
-  background-color: #15803D !important;
-  transform: translateY(-1px);
-  box-shadow: 0 3px 8px rgba(22, 101, 52, 0.35) !important;
+  background-color: #245B3A;
 }
 
-.btn-card-quick-confirm:active {
-  transform: translateY(0);
+.btn-ring-customer {
+  background-color: var(--sun);
+  border: 1.5px solid var(--ink);
+  color: var(--on-sun);
+}
+
+.btn-ring-customer:hover {
+  background-color: #D59B2E;
+}
+
+.btn-complete-order {
+  background-color: var(--blue);
+  color: var(--on-blue);
+  border: none;
+  box-shadow: 0 3px 8px rgba(53, 96, 173, 0.24);
+}
+
+.btn-complete-order:hover {
+  background-color: #2D5296;
+}
+
+.btn-complete-order:disabled {
+  background-color: rgba(58, 36, 24, 0.16);
+  color: var(--muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-open-order {
+  background-color: var(--soft);
+  color: var(--ink);
+  border: 1.5px solid rgba(58, 36, 24, 0.2);
+}
+
+.btn-open-order:hover {
+  background-color: #EADCB8;
+  border-color: var(--blue);
+}
+
+/* History Expand Button */
+.pos-history-expand-wrap {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.pos-btn-expand-history {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 22px;
+  min-height: 44px;
+  background-color: var(--blue);
+  color: var(--on-blue);
+  border-radius: var(--radius-pill);
+  border: none;
+  font-family: var(--f-body);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pos-btn-expand-history:hover {
+  background-color: #2D5296;
 }
 
 /* Empty Cashier State */
 .pos-empty-state {
   text-align: center;
-  padding: 48px 20px;
-  background-color: var(--color-white);
-  border-radius: var(--radius-lg);
-  border: 1px dashed var(--color-border);
+  padding: 40px 20px;
+  background-color: var(--soft);
+  border-radius: var(--radius-card, 1.2rem);
+  border: 1.5px dashed rgba(58, 36, 24, 0.25);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
 }
 
+.pos-empty-icon {
+  color: var(--muted);
+}
+
+.pos-empty-title {
+  font-family: var(--f-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0;
+}
+
+.pos-empty-desc {
+  font-size: 0.88rem;
+  color: var(--muted);
+  max-width: 300px;
+  margin: 0;
+}
+
+/* Ring Customer Toast Feedback */
+.pos-ring-toast {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  max-width: 440px;
+  margin-left: auto;
+  background-color: var(--ink);
+  color: var(--paper);
+  padding: 12px 18px;
+  border-radius: var(--radius-card, 1.2rem);
+  box-shadow: 0 10px 26px rgba(58, 36, 24, 0.3);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  border: 1.5px solid var(--sun);
+}
+
+.pos-ring-toast-icon {
+  color: var(--sun);
+  flex-shrink: 0;
+}
+
+/* ─── Tablet / Desktop Breakpoint ─────────────────────────────────────────── */
+@media (min-width: 680px) {
+  .pos-header {
+    padding: 16px 24px;
+  }
+
+  .pos-header-top-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pos-controls-bar {
+    padding: 14px 24px;
+  }
+
+  .pos-metrics-grid {
+    gap: 12px;
+  }
+
+  .pos-metric-card {
+    padding: 12px 16px;
+  }
+
+  .pos-metric-label {
+    font-size: 0.75rem;
+  }
+
+  .pos-orders-content {
+    padding: 18px 24px 48px;
+  }
+
+  .pos-orders-grid {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 14px;
+  }
+}
+
 /* ==========================================================================
-   Cashier Order Modal & Edit Items
+   Cashier Child Modals & Menu Category Manager (Compatibility Rules)
    ========================================================================== */
 
 .cashier-modal-container {
-  background-color: var(--color-white);
-  border-radius: var(--radius-xl);
+  background-color: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius-card, 1.2rem);
+  border: 1.5px solid var(--ink);
   width: 100%;
   max-width: 540px;
   max-height: 90vh;
   display: flex;
   flex-direction: column;
-  box-shadow: var(--shadow-float);
-  animation: scaleInModal 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 16px 40px rgba(58, 36, 24, 0.25);
   overflow: hidden;
 }
 
 .cashier-modal-header {
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
-  color: var(--color-white);
-  padding: 16px 20px;
+  background-color: var(--blue);
+  color: var(--on-blue);
+  border-bottom: 2px solid var(--sun);
+  padding: 14px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
 }
 
 .cashier-modal-title-group {
@@ -566,18 +864,21 @@
 }
 
 .cashier-modal-title {
-  font-size: 17px;
-  font-weight: 800;
-  color: var(--color-white);
+  font-family: var(--f-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--on-blue);
 }
 
 .cashier-modal-close-btn {
-  background: rgba(255, 255, 255, 0.2);
-  border: none;
+  background: rgba(247, 239, 221, 0.2);
+  border: 1px solid rgba(247, 239, 221, 0.35);
   border-radius: 50%;
-  width: 32px;
-  height: 32px;
-  color: var(--color-white);
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--on-blue);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -585,18 +886,17 @@
 }
 
 .cashier-modal-body {
-  padding: 16px 20px;
+  padding: 16px 18px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-/* Customer Summary Pill in Modal */
 .customer-summary-box {
-  background-color: var(--color-bg);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
+  background-color: var(--soft);
+  border-radius: 12px;
+  border: 1px solid rgba(58, 36, 24, 0.16);
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
@@ -606,10 +906,9 @@
 .summary-meta-row {
   display: flex;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: 0.85rem;
 }
 
-/* Editable Items List */
 .editable-items-section {
   display: flex;
   flex-direction: column;
@@ -623,41 +922,41 @@
 }
 
 .section-label {
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--color-text-main);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
 .btn-add-item-modal {
-  background-color: var(--color-sky);
-  color: var(--color-primary);
-  border: 1px solid var(--color-sky-dark);
-  font-family: inherit;
-  font-size: 12px;
+  background-color: var(--soft);
+  color: var(--ink);
+  border: 1px solid rgba(58, 36, 24, 0.2);
+  font-family: var(--f-body);
+  font-size: 0.8rem;
   font-weight: 700;
-  padding: 5px 12px;
+  padding: 6px 12px;
+  min-height: 44px;
   border-radius: var(--radius-pill);
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 4px;
-  transition: all var(--transition-fast);
 }
 
 .btn-add-item-modal:hover {
-  background-color: var(--color-primary);
-  color: var(--color-white);
+  background-color: var(--sun);
+  color: var(--on-sun);
 }
 
 .editable-item-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: #FAFBFD;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  background-color: var(--soft);
+  border: 1px solid rgba(58, 36, 24, 0.14);
+  border-radius: 12px;
   padding: 10px 12px;
   gap: 10px;
 }
@@ -671,20 +970,20 @@
 }
 
 .editable-item-name {
-  font-size: 13.5px;
+  font-size: 0.88rem;
   font-weight: 700;
-  color: var(--color-text-main);
+  color: var(--ink);
 }
 
 .editable-item-price {
-  font-size: 12px;
-  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  color: var(--muted);
 }
 
 .editable-item-subtotal {
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--color-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--blue);
 }
 
 .editable-controls {
@@ -693,7 +992,6 @@
   gap: 8px;
 }
 
-/* Payment Method Selection */
 .payment-method-section {
   display: flex;
   flex-direction: column;
@@ -707,148 +1005,105 @@
 }
 
 .payment-radio-btn {
-  background-color: var(--color-bg);
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-md);
+  background-color: var(--soft);
+  border: 1.5px solid rgba(58, 36, 24, 0.18);
+  border-radius: 12px;
   padding: 10px 8px;
+  min-height: 56px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 4px;
   cursor: pointer;
-  transition: all var(--transition-fast);
-  font-family: inherit;
-  font-size: 12.5px;
+  font-family: var(--f-body);
+  font-size: 0.8rem;
   font-weight: 700;
-  color: var(--color-text-main);
+  color: var(--ink);
 }
 
 .payment-radio-btn:hover {
-  border-color: var(--color-sky-dark);
+  border-color: var(--blue);
 }
 
 .payment-radio-btn.selected {
-  border-color: var(--color-primary);
-  background-color: var(--color-sky);
-  color: var(--color-primary);
-  box-shadow: 0 0 0 2px var(--color-primary-light);
+  border-color: var(--blue);
+  background-color: var(--paper);
+  color: var(--blue);
+  box-shadow: 0 0 0 2px rgba(53, 96, 173, 0.22);
 }
 
-/* Modal Actions Footer */
 .cashier-modal-footer {
-  padding: 14px 20px;
-  background-color: var(--color-bg);
-  border-top: 1px solid var(--color-border);
+  padding: 14px 18px;
+  background-color: var(--soft);
+  border-top: 2px dotted rgba(58, 36, 24, 0.2);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
 .btn-cancel-order {
-  background-color: var(--color-white);
-  border: 1px solid #FECACA;
-  color: var(--color-danger);
-  font-family: inherit;
-  font-size: 13px;
+  background-color: var(--paper);
+  border: 1.5px solid var(--red);
+  color: var(--red);
+  font-family: var(--f-body);
+  font-size: 0.85rem;
   font-weight: 700;
   padding: 10px 14px;
+  min-height: 44px;
   border-radius: var(--radius-pill);
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 4px;
 }
 
 .btn-cancel-order:hover {
-  background-color: #FEE2E2;
+  background-color: rgba(196, 71, 47, 0.1);
 }
 
 .btn-approve-payment {
   flex: 1;
-  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  min-height: 44px;
+  background-color: var(--blue);
   border: none;
-  color: var(--color-white);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 800;
+  color: var(--on-blue);
+  font-family: var(--f-body);
+  font-size: 0.9rem;
+  font-weight: 700;
   padding: 12px 18px;
   border-radius: var(--radius-pill);
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
-  transition: all var(--transition-fast);
+  box-shadow: 0 4px 12px rgba(53, 96, 173, 0.25);
 }
 
 .btn-approve-payment:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.45);
+  background-color: #2D5296;
 }
 
 .btn-approve-payment:disabled {
-  background: #CBD5E1;
+  background-color: rgba(58, 36, 24, 0.16);
+  color: var(--muted);
   cursor: not-allowed;
   box-shadow: none;
-}
-
-/* Waktu Pembayaran Badge */
-.pos-card-paid-time {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11.5px;
-  font-weight: 700;
-  color: #0369A1;
-  background-color: #E0F2FE;
-  border: 1px solid #BAE6FD;
-  padding: 3px 8px;
-  border-radius: var(--radius-sm);
-  width: fit-content;
-}
-
-/* Selesaikan Pesanan Quick Button */
-.btn-complete-order {
-  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
-  color: var(--color-white);
-  border: none;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 800;
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
-  transition: all var(--transition-fast);
-}
-
-.btn-complete-order:hover {
-  background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%);
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
-  transform: translateY(-1px);
-}
-
-.btn-complete-order:disabled {
-  background: #CBD5E1;
-  box-shadow: none;
-  cursor: not-allowed;
 }
 
 /* Category Management Card */
 .category-manager-card {
-  background-color: var(--color-white);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border);
+  background-color: var(--paper);
+  border-radius: var(--radius-card, 1.2rem);
+  border: 1.5px solid rgba(58, 36, 24, 0.18);
   padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  box-shadow: var(--shadow-xs);
+  box-shadow: 0 2px 8px rgba(58, 36, 24, 0.06);
 }
 
 .category-manager-header {
@@ -860,9 +1115,10 @@
 }
 
 .category-manager-title {
-  font-size: 14.5px;
-  font-weight: 800;
-  color: var(--color-primary);
+  font-family: var(--f-display);
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--ink);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -877,20 +1133,22 @@
 
 .category-add-input {
   padding: 8px 12px;
-  border-radius: var(--radius-md);
-  border: 1.5px solid var(--color-border);
-  font-family: inherit;
-  font-size: 13px;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(58, 36, 24, 0.2);
+  font-family: var(--f-body);
+  font-size: 0.88rem;
   outline: none;
-  background-color: var(--color-bg);
-  min-width: 200px;
-  transition: all var(--transition-fast);
+  background-color: var(--soft);
+  color: var(--ink);
+  min-width: 180px;
 }
 
 .category-add-input:focus {
-  border-color: var(--color-accent);
-  background-color: var(--color-white);
-  box-shadow: 0 0 0 3px var(--color-sky);
+  border-color: var(--blue);
+  background-color: var(--paper);
+  outline: 3px solid var(--sun);
+  outline-offset: 1px;
 }
 
 .category-chips-list {
@@ -903,24 +1161,19 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
+  background-color: var(--soft);
+  border: 1px solid rgba(58, 36, 24, 0.16);
   padding: 6px 12px;
   border-radius: var(--radius-pill);
-  font-size: 12.5px;
+  font-size: 0.82rem;
   font-weight: 700;
-  color: var(--color-text-main);
-  transition: all var(--transition-fast);
-}
-
-.category-chip-item:hover {
-  border-color: var(--color-sky-dark);
+  color: var(--ink);
 }
 
 .category-chip-count {
-  font-size: 11px;
-  background-color: var(--color-sky);
-  color: var(--color-primary);
+  font-size: 0.74rem;
+  background-color: var(--paper);
+  color: var(--blue);
   padding: 1px 7px;
   border-radius: var(--radius-pill);
 }
@@ -928,17 +1181,49 @@
 .category-chip-del-btn {
   background: transparent;
   border: none;
-  color: var(--color-slate-light);
+  color: var(--muted);
   cursor: pointer;
   display: flex;
   align-items: center;
   padding: 2px;
   border-radius: 50%;
-  transition: all var(--transition-fast);
 }
 
 .category-chip-del-btn:hover {
-  color: var(--color-danger);
-  background-color: #FEE2E2;
+  color: var(--red);
+  background-color: rgba(196, 71, 47, 0.12);
 }
 
+/* ─── Motion Preferences ──────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .cashier-dashboard-container {
+    animation: fadeInCashier 0.22s ease-out;
+  }
+
+  .cashier-modal-container {
+    animation: scaleInModal 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes fadeInCashier {
+    from { opacity: 0; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cashier-dashboard-container,
+  .cashier-modal-container {
+    animation: none !important;
+  }
+
+  .pos-btn-action:hover,
+  .pos-btn-refresh:hover,
+  .pos-subnav-btn:hover,
+  .pos-tab-btn:hover,
+  .btn-card-quick-confirm:hover,
+  .btn-ring-customer:hover,
+  .btn-complete-order:hover,
+  .btn-open-order:hover,
+  .pos-btn-expand-history:hover {
+    transform: none !important;
+  }
+}

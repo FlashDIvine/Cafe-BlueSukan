@@ -321,8 +321,8 @@ export const CashierPage = () => {
       <header className="pos-header">
         <div className="pos-header-top-row">
           <div className="pos-brand-wrap">
-            <div className="pos-brand-icon">
-              <Coffee size={22} color="#FFFFFF" />
+            <div className="pos-brand-icon" aria-hidden="true">
+              <Coffee size={22} />
             </div>
             <div className="pos-brand-text">
               <h1>Blue'sukan Kopi — POS Kasir</h1>
@@ -332,8 +332,8 @@ export const CashierPage = () => {
 
           <div className="pos-header-actions">
             <span className="pos-live-pill">
-              <span className="status-dot"></span>
-              Live Sync (SSE)
+              <span className="status-dot" aria-hidden="true"></span>
+              <span>Live Sync (SSE)</span>
             </span>
             <button
               type="button"
@@ -341,7 +341,7 @@ export const CashierPage = () => {
               onClick={toggleSound}
               title={soundEnabled ? 'Matikan Suara Bel' : 'Nyalakan Suara Bel'}
             >
-              {soundEnabled ? <Volume2 size={13} /> : <VolumeX size={13} />}
+              {soundEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
               <span>{soundEnabled ? 'Suara Aktif' : 'Mute'}</span>
             </button>
             <button
@@ -350,21 +350,16 @@ export const CashierPage = () => {
               onClick={() => setIsSalesSummaryOpen(true)}
               title="Laporan Penjualan Hari Ini"
             >
-              <TrendingUp size={13} />
+              <TrendingUp size={15} />
               <span>Laporan Hari Ini</span>
             </button>
             <button
               type="button"
-              className="pos-btn-action"
+              className="pos-btn-action pos-btn-qris"
               onClick={() => setIsQrisModalOpen(true)}
               title="Atur Barcode QRIS Dagang Toko"
-              style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.12)',
-                color: '#FFFFFF',
-                borderColor: 'rgba(255, 255, 255, 0.25)',
-              }}
             >
-              <QrCode size={13} />
+              <QrCode size={15} />
               <span>Atur QRIS</span>
             </button>
             <button
@@ -373,60 +368,32 @@ export const CashierPage = () => {
               onClick={loadData}
               title="Perbarui Data"
             >
-              <RefreshCw size={13} className={isLoading ? 'animate-spin' : ''} />
+              <RefreshCw size={15} className={isLoading ? 'animate-spin' : ''} />
               <span>Refresh</span>
             </button>
           </div>
         </div>
 
         {/* POS Sub-Navigation Tabs: Antrean vs Menu */}
-        <div style={{ display: 'flex', gap: '8px', borderTop: '1px solid rgba(255, 255, 255, 0.15)', paddingTop: '10px' }}>
+        <nav className="pos-subnav-bar" aria-label="Menu Kasir">
           <button
             type="button"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '8px 16px',
-              borderRadius: 'var(--radius-pill)',
-              border: 'none',
-              fontFamily: 'inherit',
-              fontSize: '13px',
-              fontWeight: '800',
-              cursor: 'pointer',
-              backgroundColor: posSection === 'orders' ? 'var(--color-white)' : 'rgba(255, 255, 255, 0.15)',
-              color: posSection === 'orders' ? 'var(--color-primary)' : 'var(--color-white)',
-              transition: 'all var(--transition-fast)',
-            }}
+            className={`pos-subnav-btn ${posSection === 'orders' ? 'active' : ''}`}
             onClick={() => setPosSection('orders')}
           >
-            <ClipboardList size={15} />
+            <ClipboardList size={16} />
             <span>Antrean Pesanan ({counts.waiting_payment})</span>
           </button>
 
           <button
             type="button"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '8px 16px',
-              borderRadius: 'var(--radius-pill)',
-              border: 'none',
-              fontFamily: 'inherit',
-              fontSize: '13px',
-              fontWeight: '800',
-              cursor: 'pointer',
-              backgroundColor: posSection === 'menus' ? 'var(--color-white)' : 'rgba(255, 255, 255, 0.15)',
-              color: posSection === 'menus' ? 'var(--color-primary)' : 'var(--color-white)',
-              transition: 'all var(--transition-fast)',
-            }}
+            className={`pos-subnav-btn ${posSection === 'menus' ? 'active' : ''}`}
             onClick={() => setPosSection('menus')}
           >
-            <UtensilsCrossed size={15} />
-            <span>Kelola Menu & Stok ({menus.length})</span>
+            <UtensilsCrossed size={16} />
+            <span>Kelola Menu &amp; Stok ({menus.length})</span>
           </button>
-        </div>
+        </nav>
       </header>
 
       {/* Conditional Content by Sub-Tab */}
@@ -441,30 +408,31 @@ export const CashierPage = () => {
           {/* Controls & Tab Filter for Orders */}
           <div className="pos-controls-bar">
             {/* Metric Cards */}
-            <div className="pos-metrics-grid" style={{ marginBottom: '8px' }}>
+            <div className="pos-metrics-grid">
               <div className="pos-metric-card waiting-metric">
-                <span className="pos-metric-label">Perlu Pembayaran</span>
+                <span className="pos-metric-label">Perlu Bayar</span>
                 <span className="pos-metric-value">{counts.waiting_payment}</span>
               </div>
               <div className="pos-metric-card processing-metric">
-                <span className="pos-metric-label">Sedang Diproses</span>
+                <span className="pos-metric-label">Diproses</span>
                 <span className="pos-metric-value">{counts.paid_processing}</span>
               </div>
               <div className="pos-metric-card total-metric">
-                <span className="pos-metric-label">Total Pesanan Hari Ini</span>
+                <span className="pos-metric-label">Total Hari Ini</span>
                 <span className="pos-metric-value">{counts.all}</span>
               </div>
             </div>
 
             {/* Search */}
             <div className="pos-search-wrapper">
-              <Search size={16} className="pos-search-icon" />
+              <Search size={16} className="pos-search-icon" aria-hidden="true" />
               <input
                 type="text"
                 className="pos-search-input"
-                placeholder="Cari Kode Pesanan (#BC-XXX), Nama Pemesan, atau Nomor Meja..."
+                placeholder="Cari kode (#BC-XXX), nama pemesan, atau lokasi..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label="Cari pesanan"
               />
             </div>
 
@@ -480,12 +448,7 @@ export const CashierPage = () => {
               >
                 <span>Menunggu Pembayaran</span>
                 <span
-                  className="pos-tab-badge"
-                  style={
-                    counts.qris_claims > 0
-                      ? { backgroundColor: '#F59E0B', color: '#1E1915', fontWeight: '800' }
-                      : {}
-                  }
+                  className={`pos-tab-badge ${counts.qris_claims > 0 ? 'has-qris-claim' : ''}`}
                 >
                   {counts.waiting_payment}
                   {counts.qris_claims > 0 ? ` (${counts.qris_claims} QRIS)` : ''}
@@ -544,36 +507,15 @@ export const CashierPage = () => {
                   return (
                     <div
                       key={order.id}
-                      className={`pos-order-card ${isWaiting ? 'waiting' : isProcessing ? 'processing' : isCancelled ? 'cancelled' : ''}`}
-                      style={
-                        isQrisClaim
-                          ? {
-                              borderColor: '#F59E0B',
-                              boxShadow: '0 0 0 1.5px #F59E0B, 0 4px 6px -1px rgba(245, 158, 11, 0.25)',
-                              backgroundColor: '#FFFDF9',
-                            }
-                          : {}
-                      }
+                      className={`pos-order-card ${isWaiting ? 'waiting' : isProcessing ? 'processing' : isCancelled ? 'cancelled' : ''} ${isQrisClaim ? 'qris-claim' : ''}`}
                       onClick={() => setSelectedOrder(order)}
                     >
                       <div className="pos-card-header">
                         <div className="pos-card-code-table">
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                          <div className="pos-card-code-row">
                             <span className="pos-order-code">{order.order_code}</span>
                             <span
                               className={`pos-order-paymethod-chip ${order.payment_method === 'qris' ? 'qris' : 'cash'}`}
-                              style={{
-                                fontSize: '11px',
-                                fontWeight: '700',
-                                padding: '2px 7px',
-                                borderRadius: '9999px',
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '3px',
-                                backgroundColor: order.payment_method === 'qris' ? '#FEF3C7' : '#DCFCE7',
-                                color: order.payment_method === 'qris' ? '#92400E' : '#166534',
-                                border: `1px solid ${order.payment_method === 'qris' ? '#FCD34D' : '#86EFAC'}`,
-                              }}
                               title={`Metode Pembayaran: ${order.payment_method === 'qris' ? 'QRIS' : 'Tunai'}`}
                             >
                               {order.payment_method === 'qris' ? <QrCode size={11} /> : <Banknote size={11} />}
@@ -584,16 +526,7 @@ export const CashierPage = () => {
                         </div>
 
                         {isQrisClaim ? (
-                          <span
-                            className="status-badge"
-                            style={{
-                              backgroundColor: '#FEF3C7',
-                              color: '#92400E',
-                              border: '1.5px solid #F59E0B',
-                              fontWeight: '800',
-                              gap: '4px',
-                            }}
-                          >
+                          <span className="status-badge qris-claim">
                             <CreditCard size={12} />
                             <span>Klaim Bayar QRIS</span>
                           </span>
@@ -616,7 +549,7 @@ export const CashierPage = () => {
                       </div>
 
                       <div className="pos-card-customer-row">
-                        <User size={14} color="var(--color-slate)" />
+                        <User size={14} className="pos-card-customer-icon" aria-hidden="true" />
                         <span>{order.customer_name}</span>
                       </div>
 
@@ -641,48 +574,34 @@ export const CashierPage = () => {
                             <span>
                               {item.quantity}x {item.name}
                             </span>
-                            <span>{formatRupiah(item.subtotal || item.price * item.quantity)}</span>
+                            <span className="pos-card-item-price">{formatRupiah(item.subtotal || item.price * item.quantity)}</span>
                           </div>
                         ))}
                         {order.items?.length > 3 && (
-                          <span style={{ fontSize: '11px', color: 'var(--color-text-subtle)' }}>
+                          <span className="pos-card-more-items">
                             +{order.items.length - 3} menu lainnya...
                           </span>
                         )}
                       </div>
 
                       <div className="pos-card-footer">
-                        <div>
+                        <div className="pos-card-total-wrap">
                           <span className="pos-card-price-label">Total</span>
                           <div className="pos-card-total-price">{formatRupiah(order.total_price)}</div>
                         </div>
 
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                        <div className="pos-card-actions">
                           {isWaiting && (
                             <button
                               type="button"
                               className="btn-card-quick-confirm"
-                              style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '5px',
-                                padding: '6px 12px',
-                                borderRadius: '8px',
-                                backgroundColor: '#166534',
-                                border: 'none',
-                                color: '#FFFFFF',
-                                fontSize: '11.5px',
-                                fontWeight: '700',
-                                cursor: 'pointer',
-                                boxShadow: '0 2px 4px rgba(22, 101, 52, 0.25)',
-                              }}
                               onClick={(e) => {
                                 e.stopPropagation();
                                 handleQuickConfirmPayment(order);
                               }}
                               title="Konfirmasi bahwa pelanggan sudah membayar"
                             >
-                              <CheckCircle2 size={13} />
+                              <CheckCircle2 size={15} />
                               <span>Konfirmasi Bayar</span>
                             </button>
                           )}
@@ -691,26 +610,13 @@ export const CashierPage = () => {
                             <button
                               type="button"
                               className="btn-ring-customer"
-                              style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '4px',
-                                padding: '6px 9px',
-                                borderRadius: '6px',
-                                backgroundColor: '#FEF3C7',
-                                border: '1px solid #F59E0B',
-                                color: '#92400E',
-                                fontSize: '11px',
-                                fontWeight: '700',
-                                cursor: 'pointer',
-                              }}
                               onClick={(e) => {
                                 e.stopPropagation();
                                 handleRingCustomer(order);
                               }}
                               title="Bunyikan nada panggilan di HP pembeli"
                             >
-                              <Bell size={11} />
+                              <Bell size={14} />
                               <span>Panggil HP</span>
                             </button>
                           )}
@@ -725,7 +631,7 @@ export const CashierPage = () => {
                               }}
                               title="Selesaikan Pesanan"
                             >
-                              <CheckCircle2 size={13} />
+                              <CheckCircle2 size={15} />
                               <span>Selesai</span>
                             </button>
                           )}
@@ -739,7 +645,7 @@ export const CashierPage = () => {
                             }}
                           >
                             <span>{isQrisClaim ? 'Cek & Setujui' : isWaiting ? 'Verifikasi & Bayar' : 'Detail'}</span>
-                            <ChevronRight size={14} />
+                            <ChevronRight size={15} />
                           </button>
                         </div>
                       </div>
@@ -749,24 +655,10 @@ export const CashierPage = () => {
 
                 {/* Optional Expand/Collapse Button for History (>25 orders) to Prevent DOM Bloating */}
                 {hasExcessHistory && (
-                  <div style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'center', padding: '16px 0' }}>
+                  <div className="pos-history-expand-wrap">
                     <button
                       type="button"
-                      className="pos-btn-action"
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '8px',
-                        padding: '10px 22px',
-                        backgroundColor: 'var(--brand-navy, #1B3B64)',
-                        color: '#FFFFFF',
-                        borderRadius: 'var(--radius-pill, 9999px)',
-                        border: 'none',
-                        fontSize: '13px',
-                        fontWeight: '700',
-                        cursor: 'pointer',
-                        boxShadow: 'var(--shadow-sm, 0 1px 3px rgba(0,0,0,0.1))',
-                      }}
+                      className="pos-btn-expand-history"
                       onClick={() => setShowAllHistory((prev) => !prev)}
                     >
                       {showAllHistory
@@ -778,9 +670,9 @@ export const CashierPage = () => {
               </div>
             ) : (
               <div className="pos-empty-state">
-                <ShoppingBag size={32} color="var(--color-slate-light)" />
-                <h3 style={{ fontSize: '16px', fontWeight: '700' }}>Tidak ada antrean pesanan</h3>
-                <p style={{ fontSize: '13px', color: 'var(--color-text-muted)', maxWidth: '300px' }}>
+                <ShoppingBag size={32} className="pos-empty-icon" aria-hidden="true" />
+                <h3 className="pos-empty-title">Tidak ada antrean pesanan</h3>
+                <p className="pos-empty-desc">
                   {activeTab === 'waiting_payment'
                     ? 'Belum ada pesanan baru yang menunggu verifikasi kasir.'
                     : 'Tidak ada pesanan yang sesuai dengan filter saat ini.'}
@@ -816,27 +708,8 @@ export const CashierPage = () => {
 
           {/* Ring Customer Toast Feedback */}
           {ringToast && (
-            <div
-              style={{
-                position: 'fixed',
-                bottom: '24px',
-                right: '24px',
-                backgroundColor: 'var(--brand-navy, #1B3B64)',
-                color: '#FFFFFF',
-                padding: '12px 20px',
-                borderRadius: '10px',
-                boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.35)',
-                zIndex: 99999,
-                display: 'flex',
-                alignItems: 'center',
-                gap: '10px',
-                fontSize: '13px',
-                fontWeight: '700',
-                border: '1.5px solid var(--accent-amber, #C96A2B)',
-                animation: 'slideUp 0.25s ease',
-              }}
-            >
-              <Bell size={16} color="var(--accent-amber, #C96A2B)" />
+            <div className="pos-ring-toast" role="status">
+              <Bell size={16} className="pos-ring-toast-icon" aria-hidden="true" />
               <span>{ringToast}</span>
             </div>
           )}
