@@ -30,6 +30,25 @@
   box-sizing: border-box;
 }
 
+.modal-content-card--md {
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-content-card--wide {
+  max-width: 640px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-content-card--flush {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
 /* Header */
 .modal-header {
   display: flex;

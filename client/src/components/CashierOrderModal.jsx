@@ -8,12 +8,11 @@ import {
   Ban,
   User,
   MapPin,
-  FileText,
   Banknote,
   QrCode,
   CreditCard,
-  AlertTriangle,
   Clock,
+  Bell,
 } from 'lucide-react';
 import { formatRupiah, formatPaidTime, formatLocationDisplay } from '../utils/formatters';
 import { CashierAddMenuModal } from './CashierAddMenuModal';
@@ -178,9 +177,21 @@ export const CashierOrderModal = ({
           {/* Header */}
           <div className="cashier-modal-header">
             <div className="cashier-modal-title-group">
-              <span style={{ fontSize: '18px', fontWeight: '800' }}>{order.order_code}</span>
-              <span className={`status-badge ${order.status === 'paid_processing' ? 'processing' : order.status}`}>
-                {order.status === 'waiting_payment'
+              <span className="cashier-modal-order-code">{order.order_code}</span>
+              <span
+                className={`status-badge ${
+                  isQrisClaim
+                    ? 'qris-claim'
+                    : order.status === 'paid_processing'
+                    ? 'processing'
+                    : isWaitingPayment
+                    ? 'waiting'
+                    : order.status
+                }`}
+              >
+                {isQrisClaim
+                  ? 'Klaim Bayar QRIS'
+                  : order.status === 'waiting_payment'
                   ? 'Menunggu Pembayaran'
                   : order.status === 'paid_processing'
                   ? 'Sedang Diproses'
@@ -190,7 +201,7 @@ export const CashierOrderModal = ({
               </span>
             </div>
             <button type="button" className="cashier-modal-close-btn" onClick={onClose} aria-label="Tutup">
-              <X size={16} />
+              <X size={18} />
             </button>
           </div>
 
@@ -199,39 +210,26 @@ export const CashierOrderModal = ({
             {/* Customer & Table Info */}
             <div className="customer-summary-box">
               <div className="summary-meta-row">
-                <span style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--color-slate)' }}>
-                  <User size={14} /> Pemesan:
+                <span className="summary-meta-label">
+                  <User size={14} aria-hidden="true" /> Pemesan:
                 </span>
-                <strong style={{ color: 'var(--color-text-main)' }}>{order.customer_name}</strong>
+                <strong className="summary-meta-val">{order.customer_name}</strong>
               </div>
               <div className="summary-meta-row">
-                <span style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--color-slate)' }}>
-                  <MapPin size={14} /> Lokasi Duduk:
+                <span className="summary-meta-label">
+                  <MapPin size={14} aria-hidden="true" /> Lokasi Duduk:
                 </span>
-                <strong style={{ color: 'var(--color-royal-blue)' }}>{formatLocationDisplay(order.table_number)}</strong>
+                <strong className="summary-meta-location">{formatLocationDisplay(order.table_number)}</strong>
               </div>
 
               {/* Customer Chosen Payment Method (when waiting payment) */}
               {isWaitingPayment && (
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    backgroundColor: (order.payment_method === 'qris' || isQrisClaim) ? '#FEF3C7' : '#DCFCE7',
-                    border: `1px solid ${(order.payment_method === 'qris' || isQrisClaim) ? '#FCD34D' : '#86EFAC'}`,
-                    borderRadius: 'var(--radius-sm)',
-                    padding: '7px 10px',
-                    fontSize: '12px',
-                    color: (order.payment_method === 'qris' || isQrisClaim) ? '#92400E' : '#166534',
-                    fontWeight: '700',
-                  }}
-                >
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <div className={`cashier-pay-banner ${(order.payment_method === 'qris' || isQrisClaim) ? 'qris' : 'cash'}`}>
+                  <span className="cashier-pay-banner-left">
                     {(order.payment_method === 'qris' || isQrisClaim) ? <QrCode size={15} /> : <Banknote size={15} />}
                     Pilihan Bayar Pelanggan:
                   </span>
-                  <span style={{ textTransform: 'uppercase', fontWeight: '800' }}>
+                  <span className="cashier-pay-banner-method">
                     {(order.payment_method === 'qris' || isQrisClaim) ? 'QRIS' : 'Tunai (Di Meja Kasir)'}
                   </span>
                 </div>
@@ -239,53 +237,28 @@ export const CashierOrderModal = ({
 
               {/* Payment Time & Method (if already paid) */}
               {(order.paid_at || (isProcessing && order.updated_at)) && (
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    backgroundColor: '#E0F2FE',
-                    border: '1px solid #BAE6FD',
-                    borderRadius: 'var(--radius-sm)',
-                    padding: '6px 10px',
-                    fontSize: '12px',
-                    color: '#0369A1',
-                    fontWeight: '700',
-                  }}
-                >
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                <div className="cashier-paid-banner">
+                  <span className="cashier-paid-banner-left">
                     <Clock size={13} /> {formatPaidTime(order.paid_at || order.updated_at)}
                   </span>
-                  <span style={{ textTransform: 'uppercase' }}>
+                  <span className="cashier-paid-banner-method">
                     Metode: {order.payment_method || 'Tunai'}
                   </span>
                 </div>
               )}
 
               {order.notes && (
-                <div style={{ marginTop: '4px', fontSize: '12px', color: '#92400E', backgroundColor: '#FEF3C7', padding: '6px 8px', borderRadius: '4px' }}>
+                <div className="cashier-notes-banner">
                   <strong>Catatan Pelanggan:</strong> {order.notes}
                 </div>
               )}
 
               {isQrisClaim && (
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    padding: '10px 14px',
-                    backgroundColor: '#FEF3C7',
-                    border: '1.5px solid #F59E0B',
-                    borderRadius: '8px',
-                    color: '#92400E',
-                    marginTop: '8px',
-                  }}
-                >
-                  <CreditCard size={18} />
-                  <div style={{ fontSize: '12px' }}>
+                <div className="cashier-qris-claim-alert">
+                  <CreditCard size={18} className="cashier-qris-claim-icon" aria-hidden="true" />
+                  <div className="cashier-qris-claim-text">
                     <strong>Klaim Bayar via QRIS Dagang</strong>
-                    <div style={{ opacity: 0.9 }}>
+                    <div className="cashier-qris-claim-sub">
                       Pelanggan telah menyatakan bayar QRIS. Mohon cek mutasi bank/e-wallet lalu konfirmasi di bawah.
                     </div>
                   </div>
@@ -303,13 +276,13 @@ export const CashierOrderModal = ({
                     className="btn-add-item-modal"
                     onClick={() => setIsAddMenuOpen(true)}
                   >
-                    <Plus size={13} />
+                    <Plus size={14} />
                     <span>Tambah Menu</span>
                   </button>
                 )}
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <div className="editable-items-list">
                 {items.map((item) => {
                   const menuInfo = allMenus.find((m) => m.id === item.menu_id);
                   const maxStock = menuInfo ? menuInfo.stock : 99;
@@ -333,9 +306,9 @@ export const CashierOrderModal = ({
                               type="button"
                               className="cart-stepper-btn"
                               onClick={() => handleUpdateQty(item.menu_id, item.quantity - 1)}
-                              aria-label="Kurangi kuantitas"
+                              aria-label={`Kurangi kuantitas ${item.name}`}
                             >
-                              <Minus size={12} />
+                              <Minus size={14} />
                             </button>
                             <span className="cart-stepper-qty">{item.quantity}</span>
                             <button
@@ -343,9 +316,9 @@ export const CashierOrderModal = ({
                               className="cart-stepper-btn"
                               onClick={() => handleUpdateQty(item.menu_id, item.quantity + 1)}
                               disabled={item.quantity >= maxStock}
-                              aria-label="Tambah kuantitas"
+                              aria-label={`Tambah kuantitas ${item.name}`}
                             >
-                              <Plus size={12} />
+                              <Plus size={14} />
                             </button>
                           </div>
 
@@ -354,12 +327,13 @@ export const CashierOrderModal = ({
                             className="btn-remove-item"
                             onClick={() => handleRemoveItem(item.menu_id)}
                             title="Hapus menu"
+                            aria-label={`Hapus ${item.name}`}
                           >
                             <Trash2 size={16} />
                           </button>
                         </div>
                       ) : (
-                        <span style={{ fontWeight: '800', color: 'var(--color-primary)', fontSize: '13px' }}>
+                        <span className="editable-qty-readonly">
                           {item.quantity}x
                         </span>
                       )}
@@ -370,10 +344,10 @@ export const CashierOrderModal = ({
             </div>
 
             {/* Total Bill Box */}
-            <div className="bill-summary-box">
-              <div className="bill-row total-row" style={{ borderTop: 'none', paddingTop: 0 }}>
-                <span>Total Tagihan</span>
-                <span>{formatRupiah(currentTotalPrice)}</span>
+            <div className="cashier-bill-box">
+              <div className="cashier-bill-row">
+                <span className="cashier-bill-label">Total Tagihan</span>
+                <span className="cashier-bill-value">{formatRupiah(currentTotalPrice)}</span>
               </div>
             </div>
 
@@ -443,9 +417,8 @@ export const CashierOrderModal = ({
               <>
                 <button
                   type="button"
-                  className="btn-secondary"
+                  className="btn-secondary btn-modal-close-full"
                   onClick={onClose}
-                  style={{ width: 'auto', padding: '10px 18px' }}
                 >
                   Tutup
                 </button>
@@ -453,68 +426,42 @@ export const CashierOrderModal = ({
                 {onRingCustomer && (
                   <button
                     type="button"
+                    className="btn-modal-ring"
                     onClick={() => onRingCustomer(order)}
-                    style={{
-                      padding: '10px 16px',
-                      borderRadius: '8px',
-                      backgroundColor: '#FEF3C7',
-                      border: '1.5px solid #F59E0B',
-                      color: '#92400E',
-                      fontSize: '13px',
-                      fontWeight: '700',
-                      cursor: 'pointer',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                    }}
                     title="Kirim notifikasi bel/getar ke HP pemesan"
                   >
-                    <span>📢 Panggil HP</span>
+                    <Bell size={15} />
+                    <span>Panggil HP</span>
                   </button>
                 )}
 
                 <button
                   type="button"
-                  className="btn-complete-order"
+                  className="btn-complete-order btn-modal-complete"
                   onClick={handleComplete}
                   disabled={isSubmitting}
-                  style={{ flex: 1, padding: '12px 18px', fontSize: '14px', justifyContent: 'center' }}
                 >
                   <CheckCircle2 size={18} />
                   <span>{isSubmitting ? 'Memproses...' : 'Selesaikan Pesanan'}</span>
                 </button>
               </>
             ) : (
-              <div style={{ display: 'flex', gap: '10px', width: '100%' }}>
+              <div className="cashier-modal-footer-group">
                 {onRingCustomer && isCompleted && (
                   <button
                     type="button"
+                    className="btn-modal-ring"
                     onClick={() => onRingCustomer(order)}
-                    style={{
-                      flex: 1,
-                      padding: '10px 16px',
-                      borderRadius: '8px',
-                      backgroundColor: '#FEF3C7',
-                      border: '1.5px solid #F59E0B',
-                      color: '#92400E',
-                      fontSize: '13px',
-                      fontWeight: '700',
-                      cursor: 'pointer',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '6px',
-                    }}
                     title="Kirim notifikasi bel/getar ke HP pemesan"
                   >
-                    <span>📢 Panggil HP Pembeli</span>
+                    <Bell size={15} />
+                    <span>Panggil HP Pembeli</span>
                   </button>
                 )}
                 <button
                   type="button"
-                  className="btn-secondary"
+                  className="btn-secondary btn-modal-close-full"
                   onClick={onClose}
-                  style={{ flex: 1, padding: '10px 18px' }}
                 >
                   Tutup
                 </button>

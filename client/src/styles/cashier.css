@@ -829,7 +829,7 @@
 }
 
 /* ==========================================================================
-   Cashier Child Modals & Menu Category Manager (Compatibility Rules)
+   Cashier Child Modals & Menu Category Manager (Vintage Tactile)
    ========================================================================== */
 
 .cashier-modal-container {
@@ -855,12 +855,23 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .cashier-modal-title-group {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.cashier-modal-order-code {
+  font-family: var(--f-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--on-blue);
+  line-height: 1.1;
 }
 
 .cashier-modal-title {
@@ -868,6 +879,22 @@
   font-size: 1.15rem;
   font-weight: 400;
   color: var(--on-blue);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.cashier-modal-subtitle {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--on-blue);
+  opacity: 0.85;
+}
+
+.cashier-modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .cashier-modal-close-btn {
@@ -883,6 +910,26 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.cashier-modal-close-btn:hover {
+  background-color: var(--sun);
+  color: var(--on-sun);
+  border-color: var(--ink);
+}
+
+.cashier-modal-close-btn:focus-visible,
+.btn-add-item-modal:focus-visible,
+.payment-radio-btn:focus-visible,
+.btn-cancel-order:focus-visible,
+.btn-approve-payment:focus-visible,
+.btn-modal-ring:focus-visible,
+.btn-modal-complete:focus-visible,
+.btn-modal-close-full:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
 }
 
 .cashier-modal-body {
@@ -900,13 +947,127 @@
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .summary-meta-row {
   display: flex;
   justify-content: space-between;
-  font-size: 0.85rem;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+}
+
+.summary-meta-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+}
+
+.summary-meta-val {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.summary-meta-location {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.cashier-pay-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.cashier-pay-banner.qris {
+  background-color: var(--sun);
+  border: 1px solid var(--ink);
+  color: var(--on-sun);
+}
+
+.cashier-pay-banner.cash {
+  background-color: var(--paper);
+  border: 1px solid rgba(46, 112, 72, 0.45);
+  color: var(--ok);
+}
+
+.cashier-pay-banner-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cashier-pay-banner-method {
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.cashier-paid-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  background-color: var(--paper);
+  border: 1px solid rgba(53, 96, 173, 0.35);
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 0.8rem;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.cashier-paid-banner-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cashier-paid-banner-method {
+  text-transform: uppercase;
+}
+
+.cashier-notes-banner {
+  font-size: 0.82rem;
+  color: var(--ink);
+  background-color: var(--paper);
+  border: 1.5px dashed rgba(58, 36, 24, 0.28);
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+
+.cashier-qris-claim-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  background-color: var(--sun);
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  color: var(--on-sun);
+}
+
+.cashier-qris-claim-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cashier-qris-claim-text {
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.cashier-qris-claim-sub {
+  opacity: 0.9;
 }
 
 .editable-items-section {
@@ -919,6 +1080,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .section-label {
@@ -932,37 +1095,52 @@
 .btn-add-item-modal {
   background-color: var(--soft);
   color: var(--ink);
-  border: 1px solid rgba(58, 36, 24, 0.2);
+  border: 1.5px solid rgba(58, 36, 24, 0.2);
   font-family: var(--f-body);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  padding: 6px 12px;
+  padding: 8px 14px;
   min-height: 44px;
   border-radius: var(--radius-pill);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  gap: 5px;
+  flex-shrink: 0;
 }
 
-.btn-add-item-modal:hover {
+.btn-add-item-modal:hover:not(:disabled) {
   background-color: var(--sun);
   color: var(--on-sun);
+  border-color: var(--ink);
+}
+
+.btn-add-item-modal:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.editable-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .editable-item-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   background-color: var(--soft);
-  border: 1px solid rgba(58, 36, 24, 0.14);
+  border: 1px solid rgba(58, 36, 24, 0.16);
   border-radius: 12px;
   padding: 10px 12px;
   gap: 10px;
 }
 
 .editable-item-info {
-  flex: 1;
+  flex: 1 1 150px;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -970,7 +1148,7 @@
 }
 
 .editable-item-name {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--ink);
 }
@@ -981,15 +1159,52 @@
 }
 
 .editable-item-subtotal {
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-family: var(--f-display);
+  font-size: 0.92rem;
+  font-weight: 400;
   color: var(--blue);
 }
 
 .editable-controls {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.editable-qty-readonly {
+  font-family: var(--f-display);
+  font-size: 0.95rem;
+  color: var(--blue);
+}
+
+/* Total Tagihan di CashierOrderModal */
+.cashier-bill-box {
+  background-color: var(--soft);
+  border: 1.5px dashed rgba(58, 36, 24, 0.25);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.cashier-bill-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cashier-bill-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.cashier-bill-value {
+  font-family: var(--f-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .payment-method-section {
@@ -1009,15 +1224,15 @@
   border: 1.5px solid rgba(58, 36, 24, 0.18);
   border-radius: 12px;
   padding: 10px 8px;
-  min-height: 56px;
+  min-height: 58px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
   cursor: pointer;
   font-family: var(--f-body);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--ink);
 }
@@ -1033,6 +1248,20 @@
   box-shadow: 0 0 0 2px rgba(53, 96, 173, 0.22);
 }
 
+@media (max-width: 400px) {
+  .payment-options-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-radio-btn {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 10px 14px;
+    min-height: 44px;
+    gap: 10px;
+  }
+}
+
 .cashier-modal-footer {
   padding: 14px 18px;
   background-color: var(--soft);
@@ -1042,6 +1271,14 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
+  flex-shrink: 0;
+}
+
+.cashier-modal-footer-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
 }
 
 .btn-cancel-order {
@@ -1049,23 +1286,24 @@
   border: 1.5px solid var(--red);
   color: var(--red);
   font-family: var(--f-body);
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   font-weight: 700;
-  padding: 10px 14px;
+  padding: 10px 16px;
   min-height: 44px;
   border-radius: var(--radius-pill);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  gap: 5px;
 }
 
-.btn-cancel-order:hover {
+.btn-cancel-order:hover:not(:disabled) {
   background-color: rgba(196, 71, 47, 0.1);
 }
 
 .btn-approve-payment {
-  flex: 1;
+  flex: 1 1 200px;
   min-height: 44px;
   background-color: var(--blue);
   border: none;
@@ -1083,7 +1321,7 @@
   box-shadow: 0 4px 12px rgba(53, 96, 173, 0.25);
 }
 
-.btn-approve-payment:hover {
+.btn-approve-payment:hover:not(:disabled) {
   background-color: #2D5296;
 }
 
@@ -1092,6 +1330,89 @@
   color: var(--muted);
   cursor: not-allowed;
   box-shadow: none;
+}
+
+.btn-modal-ring {
+  padding: 10px 16px;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  background-color: var(--sun);
+  border: 1.5px solid var(--ink);
+  color: var(--on-sun);
+  font-family: var(--f-body);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1 1 auto;
+}
+
+.btn-modal-ring:hover {
+  background-color: #D59B2E;
+}
+
+.btn-modal-complete {
+  flex: 1 1 180px;
+  min-height: 44px;
+  padding: 12px 18px;
+  font-size: 0.9rem;
+  justify-content: center;
+}
+
+.btn-modal-close-full {
+  flex: 1 1 120px;
+  min-height: 44px;
+}
+
+/* ─── CashierAddMenuModal ─────────────────────────────────────────────────── */
+.add-menu-search-wrap {
+  margin-bottom: 12px;
+}
+
+.add-menu-list {
+  max-height: 340px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.add-menu-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(58, 36, 24, 0.16);
+  background-color: var(--soft);
+}
+
+.add-menu-item-row.is-out {
+  opacity: 0.55;
+  background-color: var(--paper);
+}
+
+.add-menu-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.add-menu-item-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.add-menu-item-meta {
+  font-size: 0.78rem;
+  color: var(--muted);
 }
 
 /* Category Management Card */
@@ -1223,7 +1544,12 @@
   .btn-ring-customer:hover,
   .btn-complete-order:hover,
   .btn-open-order:hover,
-  .pos-btn-expand-history:hover {
+  .pos-btn-expand-history:hover,
+  .btn-add-item-modal:hover,
+  .btn-modal-ring:hover,
+  .btn-approve-payment:hover,
+  .btn-cancel-order:hover,
+  .cashier-modal-close-btn:hover {
     transform: none !important;
   }
 }
