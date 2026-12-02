@@ -1,0 +1,508 @@
+/* ==========================================================================
+   Blue'sukan Kopi - AboutPage (#tentang) Styles (Vintage Tactile)
+   Tokens: --paper, --soft, --ink, --muted, --blue, --on-blue, --sun, --on-sun
+   ========================================================================== */
+
+.about-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-body);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.about-main-container {
+  width: 100%;
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 0 16px 28px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ─── 1. Hero Cerita ──────────────────────────────────────────────────────── */
+.about-hero-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 18px;
+}
+
+.about-kicker {
+  font-family: var(--f-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--blue);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.about-hero-title {
+  font-family: var(--f-display);
+  font-size: clamp(2.1rem, 8.5vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--ink);
+  margin: 0;
+  transform: rotate(-2deg);
+  transform-origin: left bottom;
+}
+
+.about-hero-story {
+  font-family: var(--f-body);
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 4px 0 0;
+}
+
+/* Pita Gelombang Sungai Biru */
+.about-river-ribbon {
+  width: calc(100% + 32px);
+  margin: 0 -16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.about-wavy-edge {
+  width: 100%;
+  height: 18px;
+  line-height: 0;
+  color: var(--blue);
+  background-color: var(--paper);
+}
+
+.about-wavy-svg {
+  display: block;
+  width: 100%;
+  height: 18px;
+}
+
+.about-wavy-svg.inverted {
+  transform: scaleY(-1);
+}
+
+.about-river-body {
+  background-color: var(--blue);
+  color: var(--on-blue);
+  padding: 1.35rem 1.25rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.about-river-title {
+  font-family: var(--f-display);
+  font-size: clamp(1.35rem, 5vw, 1.65rem);
+  font-weight: 400;
+  color: var(--on-blue);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.about-river-sub {
+  font-family: var(--f-body);
+  font-size: 0.94rem;
+  color: var(--on-blue);
+  opacity: 0.92;
+  margin: 0;
+}
+
+/* ─── 2. Shared Section Headings ──────────────────────────────────────────── */
+.about-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.about-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.about-section-title {
+  font-family: var(--f-display);
+  font-size: clamp(1.4rem, 5.2vw, 1.7rem);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.about-section-sub {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* ─── 3. Tiga Hal yang Kami Jaga ──────────────────────────────────────────── */
+.about-values-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-value-card {
+  background-color: var(--soft);
+  border: 1.5px solid rgba(58, 36, 24, 0.14);
+  border-radius: var(--radius-card, 1.2rem);
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.about-value-num {
+  font-family: var(--f-display);
+  font-size: 1.1rem;
+  color: var(--on-sun);
+  background-color: var(--sun);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-price, 0.6rem);
+  padding: 2px 8px;
+  transform: rotate(-3deg);
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+
+.about-value-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.about-value-title {
+  font-family: var(--f-display);
+  font-size: 1.08rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.about-value-desc {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ─── 4. Kenali Area Duduk ────────────────────────────────────────────────── */
+.about-areas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-area-card {
+  background-color: var(--soft);
+  border: 1.5px solid rgba(58, 36, 24, 0.14);
+  border-radius: var(--radius-card, 1.2rem);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about-area-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.about-area-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.about-area-title {
+  font-family: var(--f-display);
+  font-size: 1.12rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0;
+}
+
+.about-area-subtitle {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.about-area-code-pill {
+  font-family: var(--f-display);
+  font-size: 0.85rem;
+  font-weight: 400;
+  background-color: var(--sun);
+  color: var(--on-sun);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-price, 0.6rem);
+  padding: 2px 10px;
+  transform: rotate(2deg);
+  white-space: nowrap;
+}
+
+.about-area-desc {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ─── 5. Info Praktis (Format Nota Dotted Leader) ─────────────────────────── */
+.about-nota-card {
+  background-color: var(--soft);
+  border: 1.5px solid rgba(58, 36, 24, 0.16);
+  border-radius: var(--radius-card, 1.2rem);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.about-nota-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about-nota-group-label {
+  font-family: var(--f-display);
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+.about-nota-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  width: 100%;
+}
+
+.about-nota-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.about-nota-dots {
+  flex: 1;
+  min-width: 14px;
+  border-bottom: 2px dotted rgba(58, 36, 24, 0.32);
+  transform: translateY(-3px);
+}
+
+.about-nota-val {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-align: right;
+  max-width: 65%;
+  line-height: 1.4;
+}
+
+.about-nota-val.is-holiday {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.about-nota-divider {
+  border-top: 2px dashed rgba(58, 36, 24, 0.25);
+  margin: 2px 0;
+}
+
+.about-maps-wrap {
+  padding-top: 4px;
+}
+
+.about-maps-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 10px 18px;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(58, 36, 24, 0.22);
+  text-decoration: none;
+}
+
+.about-maps-btn:hover {
+  background-color: var(--sun);
+  color: var(--on-sun);
+  border-color: var(--ink);
+  transform: translateY(-2px) rotate(-1deg);
+}
+
+/* ─── 6. Kartu Kuning Reservasi & Komunitas + Kotak-kotak Biru-Putih ──────── */
+.about-reservation-card {
+  background-color: var(--sun);
+  color: var(--on-sun);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-card, 1.2rem);
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(58, 36, 24, 0.12);
+}
+
+.about-checker-strip {
+  width: 100%;
+  height: 16px;
+  background-color: var(--paper);
+  background-image: repeating-conic-gradient(
+    var(--blue) 0% 25%,
+    var(--paper) 0% 50%
+  );
+  background-size: 16px 16px;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.about-reservation-body {
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-reservation-title {
+  font-family: var(--f-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--on-sun);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.about-reservation-desc {
+  font-size: 0.94rem;
+  color: var(--on-sun);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.about-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.about-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background-color: var(--blue);
+  color: var(--on-blue);
+  font-family: var(--f-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 10px 18px;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  border: none;
+  text-decoration: none;
+  flex: 1 1 180px;
+}
+
+.about-contact-btn:hover:not(:disabled) {
+  background-color: #2D5296;
+  transform: translateY(-2px) rotate(-1deg);
+}
+
+.about-contact-btn.is-placeholder {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+/* ─── 7. Penutup: 2 Tombol Aksi ───────────────────────────────────────────── */
+.about-closing-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-cta-primary {
+  width: 100%;
+  min-height: 46px;
+  background-color: var(--blue);
+  color: var(--on-blue);
+  font-family: var(--f-body);
+  font-size: 0.98rem;
+  font-weight: 700;
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.about-cta-primary:hover {
+  background-color: #2D5296;
+  transform: translateY(-2px) rotate(-1deg);
+}
+
+.about-cta-secondary {
+  width: 100%;
+  min-height: 46px;
+  background-color: var(--soft);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 0.96rem;
+  font-weight: 700;
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(58, 36, 24, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.about-cta-secondary:hover {
+  background-color: var(--sun);
+  color: var(--on-sun);
+  border-color: var(--ink);
+  transform: translateY(-2px) rotate(-1deg);
+}
+
+.about-maps-btn:focus-visible,
+.about-contact-btn:focus-visible,
+.about-cta-primary:focus-visible,
+.about-cta-secondary:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-maps-btn:hover,
+  .about-contact-btn:hover,
+  .about-cta-primary:hover,
+  .about-cta-secondary:hover {
+    transform: none !important;
+  }
+}
