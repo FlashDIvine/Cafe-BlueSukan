@@ -19,6 +19,7 @@ const SCHEDULE_DAYS = [
 export const HomePage = ({
   onGoToMenu,
   onGoEskrim,
+  onGoAbout,
   onGoToCashier,
   activeOrder,
   onOpenTicketModal,
@@ -223,6 +224,16 @@ export const HomePage = ({
               >
                 <span>Buka di Google Maps</span>
               </a>
+
+              {onGoAbout && (
+                <button
+                  type="button"
+                  className="btn-about-link"
+                  onClick={onGoAbout}
+                >
+                  <span>Tentang Blue&rsquo;sukan →</span>
+                </button>
+              )}
             </div>
           </div>
         </section>
@@ -232,6 +243,7 @@ export const HomePage = ({
       <Footer
         onGoToMenu={onGoToMenu}
         onGoEskrim={onGoEskrim}
+        onGoAbout={onGoAbout}
         onGoToCashier={onGoToCashier}
         onScrollToSection={scrollToSection}
       />

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { MapPin, MessageCircle, Instagram, ArrowRight } from 'lucide-react';
+import { MapPin, MessageCircle, AtSign, ArrowRight } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { TableModal } from '../components/TableModal';
 import { Toast } from '../components/Toast';
@@ -209,7 +209,7 @@ export const AboutPage = ({
                   rel="noopener noreferrer"
                   className="about-contact-btn"
                 >
-                  <Instagram size={16} aria-hidden="true" />
+                  <AtSign size={16} aria-hidden="true" />
                   <span>{reservation.contacts.instagram.handle}</span>
                 </a>
               ) : (
@@ -219,7 +219,7 @@ export const AboutPage = ({
                   disabled
                   title="Link Instagram akan segera ditambahkan"
                 >
-                  <Instagram size={16} aria-hidden="true" />
+                  <AtSign size={16} aria-hidden="true" />
                   <span>Instagram (segera hadir)</span>
                 </button>
               )}

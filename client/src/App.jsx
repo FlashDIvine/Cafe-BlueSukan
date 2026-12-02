@@ -5,6 +5,7 @@ import { useOrder } from './hooks/useOrder';
 import { HomePage } from './pages/HomePage';
 import { MenuPage } from './pages/MenuPage';
 import { EskrimPage } from './pages/EskrimPage';
+import { AboutPage } from './pages/AboutPage';
 import { CartDrawer } from './components/CartDrawer';
 import { ActiveOrderModal } from './components/ActiveOrderModal';
 import { ActiveOrderTracker } from './components/ActiveOrderTracker';
@@ -33,6 +34,9 @@ function AppContent() {
       }
       if (hash === '#eskrim') {
         return 'eskrim';
+      }
+      if (hash === '#tentang') {
+        return 'about';
       }
       if (hash === '#menu' || search.includes('table=')) {
         return 'menu';
@@ -225,6 +229,8 @@ function AppContent() {
         setAppMode('cashier');
       } else if (hash === '#eskrim') {
         setAppMode('eskrim');
+      } else if (hash === '#tentang') {
+        setAppMode('about');
       } else if (hash === '#menu') {
         setAppMode('menu');
       } else if (hash === '#home' || hash === '' || hash === '#') {
@@ -245,6 +251,14 @@ function AppContent() {
   const handleGoToEskrim = () => {
     setAppMode('eskrim');
     window.location.hash = '#eskrim';
+  };
+
+  const handleGoToAbout = () => {
+    setAppMode('about');
+    window.location.hash = '#tentang';
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const handleGoToHome = () => {
@@ -331,6 +345,20 @@ function AppContent() {
             }}
           />
         </div>
+      ) : appMode === 'about' ? (
+        /* 2b. Company Profile / Tentang Kami Mode */
+        <div className="app-container">
+          <AboutPage
+            onGoHome={handleGoToHome}
+            onGoMenu={handleGoToMenu}
+            onGoEskrim={handleGoToEskrim}
+            activeOrder={latestActiveOrder}
+            onOpenTicketModal={() => {
+              setSelectedOrderCode(null);
+              setIsTicketModalOpen(true);
+            }}
+          />
+        </div>
       ) : appMode === 'menu' ? (
         /* 3. Customer Self-Order Menu Mode */
         <div className="app-container">
@@ -350,6 +378,7 @@ function AppContent() {
         <HomePage
           onGoToMenu={handleGoToMenu}
           onGoEskrim={handleGoToEskrim}
+          onGoAbout={handleGoToAbout}
           onGoToCashier={handleGoToCashier}
           activeOrder={latestActiveOrder}
           onOpenTicketModal={() => {
