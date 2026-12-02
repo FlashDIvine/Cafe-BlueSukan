@@ -557,6 +557,63 @@
   justify-content: center;
 }
 
+.drawer-table-num-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background-color: var(--paper);
+  border: 1.5px solid rgba(58, 36, 24, 0.16);
+  border-radius: var(--radius-card, 1.2rem);
+  padding: 6px 10px;
+  margin-top: 4px;
+}
+
+.drawer-table-num-label {
+  font-family: var(--f-body);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.drawer-table-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.drawer-table-num-input {
+  width: 56px;
+  min-height: 44px;
+  text-align: center;
+  font-family: var(--f-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--ink);
+  background-color: var(--soft);
+  border: 1.5px solid rgba(58, 36, 24, 0.2);
+  border-radius: 10px;
+  outline: none;
+  padding: 4px 6px;
+  box-sizing: border-box;
+  font-variant-numeric: tabular-nums;
+}
+
+.drawer-table-num-input:focus {
+  border-color: var(--blue);
+  background-color: var(--paper);
+  outline: 3px solid var(--sun);
+  outline-offset: 1px;
+}
+
+.drawer-table-help-note {
+  margin: 2px 0 0;
+  font-family: var(--f-body);
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
 .payment-selector-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

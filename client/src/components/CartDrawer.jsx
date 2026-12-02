@@ -15,7 +15,13 @@ import {
   QrCode,
 } from 'lucide-react';
 import { useOrder } from '../hooks/useOrder';
-import { formatRupiah, formatLocationDisplay, SEATING_AREAS } from '../utils/formatters';
+import {
+  formatRupiah,
+  formatLocationDisplay,
+  TABLE_AREAS,
+  buildTableCode,
+  parseTableCode,
+} from '../utils/formatters';
 import { unlockAudioContext } from '../utils/bellSound';
 import '../styles/cart-drawer.css';
 
@@ -37,6 +43,7 @@ export const CartDrawer = ({ isOpen, onClose, onProceedToCheckout }) => {
   } = useOrder();
 
   const [paymentMethod, setPaymentMethod] = useState('qris');
+  const [preferredArea, setPreferredArea] = useState(() => parseTableCode(tableNumber)?.area || 'IN');
   const [touched, setTouched] = useState({
     name: false,
     table: false,
@@ -44,10 +51,35 @@ export const CartDrawer = ({ isOpen, onClose, onProceedToCheckout }) => {
 
   if (!isOpen) return null;
 
+  const parsedTable = parseTableCode(tableNumber);
+  const activeArea = parsedTable?.area || preferredArea;
+  const activeNum = parsedTable ? parseInt(parsedTable.number, 10) : null;
+
   const isNameValid = customerName.trim().length >= 2;
   const isTableValid = tableNumber.trim().length >= 1;
   const isCartValid = cartItems.length > 0;
   const canSubmit = isCartValid && isNameValid && isTableValid;
+
+  const handleSelectArea = (areaCode) => {
+    setPreferredArea(areaCode);
+    setTableNumber(buildTableCode(areaCode, activeNum || 1));
+  };
+
+  const handleStepTableNum = (delta) => {
+    const base = activeNum || 1;
+    const next = Math.min(99, Math.max(1, base + delta));
+    setTableNumber(buildTableCode(activeArea, next));
+  };
+
+  const handleNumInputChange = (e) => {
+    const digits = e.target.value.replace(/\D/g, '').slice(0, 2);
+    if (!digits) {
+      setTableNumber('');
+      return;
+    }
+    const num = Math.min(99, Math.max(1, parseInt(digits, 10)));
+    setTableNumber(buildTableCode(activeArea, num));
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -64,7 +96,7 @@ export const CartDrawer = ({ isOpen, onClose, onProceedToCheckout }) => {
     }
 
     if (!isTableValid) {
-      showToast('Mohon masukkan nomor meja', 'warning');
+      showToast('Mohon pilih area dan nomor meja terlebih dahulu', 'warning');
       return;
     }
 
@@ -253,34 +285,34 @@ export const CartDrawer = ({ isOpen, onClose, onProceedToCheckout }) => {
                   )}
                 </div>
 
-                {/* Pilihan Lokasi Duduk */}
+                {/* Pilihan Nomor Meja (Area IN/OUT/LT2 + Stepper Nomor 1-99) */}
                 <div className="form-group">
                   <div className="form-label-row">
                     <label className="form-label">
-                      Area duduk <span className="required-star">*</span>
+                      Nomor meja <span className="required-star">*</span>
                     </label>
-                    <span className="table-badge-tip">Pilih tempatmu</span>
+                    <span className="table-badge-tip">Scan QR atau pilih</span>
                   </div>
 
                   <div className="seating-selector-grid">
-                    {SEATING_AREAS.map((area) => {
-                      const isSelected = tableNumber === area.name;
+                    {TABLE_AREAS.map((area) => {
+                      const isSelected = Boolean(parsedTable) && parsedTable.area === area.code;
                       return (
                         <button
-                          key={area.id}
+                          key={area.code}
                           type="button"
                           className={`seating-choice-card ${isSelected ? 'selected' : ''}`}
-                          onClick={() => setTableNumber(area.name)}
+                          onClick={() => handleSelectArea(area.code)}
                           aria-pressed={isSelected}
                         >
                           <div className="seating-choice-icon-wrap">
-                            {area.id === 'indoor' && <Coffee size={17} />}
-                            {area.id === 'outdoor' && <Trees size={17} />}
-                            {area.id === 'lt2' && <Building2 size={17} />}
+                            {area.code === 'IN' && <Coffee size={17} />}
+                            {area.code === 'OUT' && <Trees size={17} />}
+                            {area.code === 'LT2' && <Building2 size={17} />}
                           </div>
                           <div className="seating-choice-text">
                             <strong className="seating-choice-title">{area.label}</strong>
-                            <span className="seating-choice-desc">{area.desc}</span>
+                            <span className="seating-choice-desc">{area.code} • {area.desc}</span>
                           </div>
                           {isSelected && (
                             <div className="seating-choice-check" aria-hidden="true">
@@ -292,10 +324,54 @@ export const CartDrawer = ({ isOpen, onClose, onProceedToCheckout }) => {
                     })}
                   </div>
 
+                  <div className="drawer-table-num-row">
+                    <label htmlFor="drawer-table-num-input" className="drawer-table-num-label">
+                      Nomor ({activeArea})
+                    </label>
+                    <div className="drawer-table-stepper">
+                      <button
+                        type="button"
+                        className="cart-stepper-btn"
+                        onClick={() => handleStepTableNum(-1)}
+                        disabled={(activeNum || 1) <= 1}
+                        aria-label="Kurangi nomor meja"
+                      >
+                        <Minus size={14} />
+                      </button>
+                      <input
+                        id="drawer-table-num-input"
+                        type="text"
+                        inputMode="numeric"
+                        pattern="[0-9]*"
+                        maxLength={2}
+                        className="drawer-table-num-input"
+                        placeholder="01"
+                        value={activeNum ? String(activeNum) : ''}
+                        onChange={handleNumInputChange}
+                        aria-label="Nomor meja"
+                      />
+                      <button
+                        type="button"
+                        className="cart-stepper-btn"
+                        onClick={() => handleStepTableNum(1)}
+                        disabled={(activeNum || 0) >= 99}
+                        aria-label="Tambah nomor meja"
+                      >
+                        <Plus size={14} />
+                      </button>
+                    </div>
+                  </div>
+
+                  {!isTableValid && (
+                    <p className="drawer-table-help-note">
+                      Belum ada kode meja — scan QR di meja atau pilih area &amp; nomor di atas.
+                    </p>
+                  )}
+
                   {touched.table && !isTableValid && (
                     <div className="form-error-msg" role="alert">
                       <AlertCircle size={13} />
-                      <span>Mohon pilih salah satu lokasi duduk</span>
+                      <span>Mohon pilih area dan nomor meja terlebih dahulu</span>
                     </div>
                   )}
                 </div>

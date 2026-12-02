@@ -44,12 +44,11 @@ export const HomePage = ({
     return wib.getDay();
   }, []);
 
-  // Display table code and area for sticker
+  // Display table code / area for hero sticker
   const cleanOrderCode = activeOrder?.order_code
     ? activeOrder.order_code.replace(/^#+/, '')
     : '';
-  const tableCodeDisplay = cleanOrderCode || (tableNumber ? tableNumber.replace(/^#+/, '') : '1');
-  const areaDisplay = formatLocationDisplay(activeOrder?.table_number || tableNumber || 'Indoor');
+  const locationDisplay = formatLocationDisplay(activeOrder?.table_number || tableNumber);
 
   const publicMenus = useMemo(() => {
     if (!menus || menus.length === 0) return [];
@@ -107,7 +106,7 @@ export const HomePage = ({
               </svg>
 
               <div className="hero-sticker-badge">
-                <span>Meja {tableCodeDisplay} / {areaDisplay}</span>
+                <span>{cleanOrderCode ? `${locationDisplay} · #${cleanOrderCode}` : locationDisplay}</span>
               </div>
             </div>
           </div>

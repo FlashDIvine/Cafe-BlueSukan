@@ -51,10 +51,10 @@ export const Navbar = memo(({ onOpenTableModal, onGoHome, activeOrder, onOpenTic
             type="button"
             className="navbar-pill-btn"
             onClick={onOpenTableModal}
-            title="Klik untuk mengubah lokasi duduk"
-            aria-label={`Lokasi meja saat ini: ${formatLocationDisplay(tableNumber)}`}
+            title="Klik untuk memilih nomor meja"
+            aria-label={`Meja saat ini: ${formatLocationDisplay(tableNumber)}`}
           >
-            <span>Meja {formatLocationDisplay(tableNumber)}</span>
+            <span>{formatLocationDisplay(tableNumber)}</span>
           </button>
         )}
       </div>
