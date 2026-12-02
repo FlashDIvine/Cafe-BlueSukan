@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useOrder } from '../hooks/useOrder';
+import { ESKRIM_CATEGORY_IDS } from '../data/mockMenus';
 import { formatLocationDisplay } from '../utils/formatters';
 import { Navbar } from '../components/Navbar';
 import { MenuCard } from '../components/MenuCard';
@@ -49,13 +50,18 @@ export const HomePage = ({
   const tableCodeDisplay = cleanOrderCode || (tableNumber ? tableNumber.replace(/^#+/, '') : '1');
   const areaDisplay = formatLocationDisplay(activeOrder?.table_number || tableNumber || 'Indoor');
 
+  const publicMenus = useMemo(() => {
+    if (!menus || menus.length === 0) return [];
+    return menus.filter((m) => !ESKRIM_CATEGORY_IDS.includes(m.category_id));
+  }, [menus]);
+
   // Featured menu items for home display (text-first rows, no photos)
   const featuredMenus = useMemo(() => {
-    if (!menus || menus.length === 0) return [];
-    const popular = menus.filter((m) => m.is_popular);
+    if (publicMenus.length === 0) return [];
+    const popular = publicMenus.filter((m) => m.is_popular);
     if (popular.length >= 3) return popular.slice(0, 5);
-    return menus.slice(0, 5);
-  }, [menus]);
+    return publicMenus.slice(0, 5);
+  }, [publicMenus]);
 
   return (
     <div className="antislop-home-page">
@@ -144,7 +150,7 @@ export const HomePage = ({
               className="btn-all-menus"
               onClick={onGoToMenu}
             >
-              <span>Semua {menus.length || 55} menu</span>
+              <span>Semua {publicMenus.length || 55} menu</span>
             </button>
           </div>
         </section>

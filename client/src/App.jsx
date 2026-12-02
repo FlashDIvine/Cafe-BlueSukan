@@ -4,6 +4,7 @@ import { OrderProvider } from './context/OrderContext';
 import { useOrder } from './hooks/useOrder';
 import { HomePage } from './pages/HomePage';
 import { MenuPage } from './pages/MenuPage';
+import { EskrimPage } from './pages/EskrimPage';
 import { CartDrawer } from './components/CartDrawer';
 import { ActiveOrderModal } from './components/ActiveOrderModal';
 import { ActiveOrderTracker } from './components/ActiveOrderTracker';
@@ -29,6 +30,9 @@ function AppContent() {
       const search = window.location.search;
       if (hash === '#cashier' || window.location.pathname.includes('cashier')) {
         return 'cashier';
+      }
+      if (hash === '#eskrim') {
+        return 'eskrim';
       }
       if (hash === '#menu' || search.includes('table=')) {
         return 'menu';
@@ -213,12 +217,14 @@ function AppContent() {
     };
   }, [activeOrders, ordersMap]);
 
-  // Listen to browser hash changes (e.g. #cashier, #menu, #home)
+  // Listen to browser hash changes (e.g. #cashier, #eskrim, #menu, #home)
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash;
       if (hash === '#cashier') {
         setAppMode('cashier');
+      } else if (hash === '#eskrim') {
+        setAppMode('eskrim');
       } else if (hash === '#menu') {
         setAppMode('menu');
       } else if (hash === '#home' || hash === '' || hash === '#') {
@@ -234,6 +240,11 @@ function AppContent() {
   const handleGoToMenu = () => {
     setAppMode('menu');
     window.location.hash = '#menu';
+  };
+
+  const handleGoToEskrim = () => {
+    setAppMode('eskrim');
+    window.location.hash = '#eskrim';
   };
 
   const handleGoToHome = () => {
@@ -307,8 +318,21 @@ function AppContent() {
         <Suspense fallback={<PageLoadingFallback />}>
           <CashierPage />
         </Suspense>
+      ) : appMode === 'eskrim' ? (
+        /* 2. Gabin Ice Cream Special Menu Mode */
+        <div className="app-container">
+          <EskrimPage
+            onGoHome={handleGoToHome}
+            onGoToMenu={handleGoToMenu}
+            activeOrder={latestActiveOrder}
+            onOpenTicketModal={() => {
+              setSelectedOrderCode(null);
+              setIsTicketModalOpen(true);
+            }}
+          />
+        </div>
       ) : appMode === 'menu' ? (
-        /* 2. Customer Self-Order Menu Mode */
+        /* 3. Customer Self-Order Menu Mode */
         <div className="app-container">
           <MenuPage
             onOpenCart={() => setIsCartOpen(true)}

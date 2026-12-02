@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Search, X } from 'lucide-react';
 import { useOrder } from '../hooks/useOrder';
+import { ESKRIM_CATEGORY_IDS } from '../data/mockMenus';
 import { Navbar } from '../components/Navbar';
 import { CategoryFilter } from '../components/CategoryFilter';
 import { MenuCard } from '../components/MenuCard';
@@ -14,18 +15,29 @@ export const MenuPage = ({ onOpenCart, onGoHome, activeOrder, onOpenTicketModal 
   const [searchQuery, setSearchQuery] = useState('');
   const [isTableModalOpen, setIsTableModalOpen] = useState(false);
 
+  // Hide special eskrim categories from the general menu catalog
+  const publicMenus = useMemo(
+    () => menus.filter((item) => !ESKRIM_CATEGORY_IDS.includes(item.category_id)),
+    [menus]
+  );
+
+  const publicCategories = useMemo(
+    () => categories.filter((cat) => !ESKRIM_CATEGORY_IDS.includes(cat.id)),
+    [categories]
+  );
+
   // Dynamic count of menus per category
   const menusCountByCategory = useMemo(() => {
-    const counts = { all: menus.length };
-    menus.forEach((item) => {
+    const counts = { all: publicMenus.length };
+    publicMenus.forEach((item) => {
       counts[item.category_id] = (counts[item.category_id] || 0) + 1;
     });
     return counts;
-  }, [menus]);
+  }, [publicMenus]);
 
   // Filtered menu items by Category and Search Query
   const filteredMenus = useMemo(() => {
-    return menus.filter((item) => {
+    return publicMenus.filter((item) => {
       const matchCategory =
         activeCategory === 'all' || item.category_id === activeCategory;
       const matchSearch =
@@ -35,7 +47,7 @@ export const MenuPage = ({ onOpenCart, onGoHome, activeOrder, onOpenTicketModal 
           item.description.toLowerCase().includes(searchQuery.toLowerCase()));
       return matchCategory && matchSearch;
     });
-  }, [menus, activeCategory, searchQuery]);
+  }, [publicMenus, activeCategory, searchQuery]);
 
   return (
     <div className="antislop-menu-page">
@@ -77,7 +89,7 @@ export const MenuPage = ({ onOpenCart, onGoHome, activeOrder, onOpenTicketModal 
 
         {/* Categories Horizontal Scroll Chips */}
         <CategoryFilter
-          categories={categories}
+          categories={publicCategories}
           activeCategory={activeCategory}
           onSelectCategory={setActiveCategory}
           menusCountByCategory={menusCountByCategory}
