@@ -3,13 +3,17 @@
  * Conforming to PRD Database Schema (menus table)
  */
 
+export const ESKRIM_CATEGORY_IDS = ['eskrim', 'topping-eskrim'];
+
 export const CATEGORIES = [
-  { id: 'all', name: 'Semua', count: 55 },
+  { id: 'all', name: 'Semua', count: 64 },
   { id: 'makanan-utama', name: 'Makanan Utama', count: 6 },
   { id: 'cemilan-gorengan', name: 'Cemilan & Gorengan', count: 6 },
   { id: 'minuman-kopi', name: 'Minuman Kopi', count: 18 },
   { id: 'minuman-susu-coklat', name: 'Minuman Susu & Coklat', count: 14 },
   { id: 'minuman-teh-lainnya', name: 'Minuman Teh & Lainnya', count: 11 },
+  { id: 'eskrim', name: 'Eskrim', count: 5 },
+  { id: 'topping-eskrim', name: 'Topping Eskrim', count: 4 },
 ];
 
 export const MOCK_MENUS = [
@@ -625,6 +629,109 @@ export const MOCK_MENUS = [
     stock: 25,
     is_available: true,
     description: 'Air mineral dingin dengan es batu kristal bersih.',
+    is_popular: false,
+  },
+
+  // ─── 6. Eskrim (Gabin Ice Cream) ──────────────────────────────
+  {
+    id: 56,
+    category_id: 'eskrim',
+    category_name: 'Eskrim',
+    name: 'Eskrim Vanila',
+    price: 10000,
+    stock: 20,
+    is_available: true,
+    description: 'Eskrim vanila di antara dua biskuit.',
+    is_popular: false,
+  },
+  {
+    id: 57,
+    category_id: 'eskrim',
+    category_name: 'Eskrim',
+    name: 'Eskrim Chocolate',
+    price: 10000,
+    stock: 20,
+    is_available: true,
+    description: 'Eskrim coklat di antara dua biskuit.',
+    is_popular: false,
+  },
+  {
+    id: 58,
+    category_id: 'eskrim',
+    category_name: 'Eskrim',
+    name: 'Eskrim Strawberry',
+    price: 10000,
+    stock: 20,
+    is_available: true,
+    description: 'Eskrim strawberry di antara dua biskuit.',
+    is_popular: false,
+  },
+  {
+    id: 59,
+    category_id: 'eskrim',
+    category_name: 'Eskrim',
+    name: 'Eskrim Cookies and Cream',
+    price: 10000,
+    stock: 20,
+    is_available: true,
+    description: 'Eskrim cookies and cream di antara dua biskuit.',
+    is_popular: false,
+  },
+  {
+    id: 60,
+    category_id: 'eskrim',
+    category_name: 'Eskrim',
+    name: 'Eskrim Matcha',
+    price: 10000,
+    stock: 20,
+    is_available: true,
+    description: 'Eskrim matcha di antara dua biskuit.',
+    is_popular: false,
+  },
+
+  // ─── 7. Topping Eskrim ────────────────────────────────────────
+  {
+    id: 61,
+    category_id: 'topping-eskrim',
+    category_name: 'Topping Eskrim',
+    name: 'Topping Selai Chocolate',
+    price: 5000,
+    stock: 20,
+    is_available: true,
+    description: 'Tambahan untuk eskrim.',
+    is_popular: false,
+  },
+  {
+    id: 62,
+    category_id: 'topping-eskrim',
+    category_name: 'Topping Eskrim',
+    name: 'Topping Seres',
+    price: 5000,
+    stock: 20,
+    is_available: true,
+    description: 'Tambahan untuk eskrim.',
+    is_popular: false,
+  },
+  {
+    id: 63,
+    category_id: 'topping-eskrim',
+    category_name: 'Topping Eskrim',
+    name: 'Topping Susu Kental Manis',
+    price: 5000,
+    stock: 20,
+    is_available: true,
+    description: 'Tambahan untuk eskrim.',
+    is_popular: false,
+  },
+  {
+    id: 64,
+    category_id: 'topping-eskrim',
+    category_name: 'Topping Eskrim',
+    name: 'Topping Caramel Sauce',
+    price: 5000,
+    stock: 20,
+    is_available: true,
+    description: 'Tambahan untuk eskrim.',
     is_popular: false,
   },
 ];

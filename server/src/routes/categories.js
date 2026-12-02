@@ -30,6 +30,16 @@ export const DEFAULT_CATEGORIES = [
     name: 'Minuman Teh & Lainnya',
     image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=200&q=80&fm=webp',
   },
+  {
+    id: 'eskrim',
+    name: 'Eskrim',
+    image: null,
+  },
+  {
+    id: 'topping-eskrim',
+    name: 'Topping Eskrim',
+    image: null,
+  },
 ];
 
 /**
