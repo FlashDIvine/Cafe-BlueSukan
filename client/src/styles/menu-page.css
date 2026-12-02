@@ -116,6 +116,45 @@
   outline: 3px solid var(--sun);
 }
 
+/* ─── Sorotan Menu Eskrim Bar ────────────────────────────────────────────── */
+.menu-eskrim-highlight-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(58, 36, 24, 0.12);
+  background-color: var(--sun);
+  color: var(--on-sun);
+  font-family: var(--f-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.18s ease;
+}
+
+.menu-eskrim-highlight-btn:hover {
+  background-color: #F0B84A;
+  transform: translateY(-2px) rotate(-1deg);
+}
+
+.menu-eskrim-arrow {
+  font-size: 1.1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-eskrim-highlight-btn:hover {
+    transform: none;
+  }
+}
+
 /* ─── Menu Catalog Section ───────────────────────────────────────────────── */
 .menu-catalog-section {
   width: 100%;

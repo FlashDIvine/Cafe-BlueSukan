@@ -337,6 +337,7 @@ function AppContent() {
           <MenuPage
             onOpenCart={() => setIsCartOpen(true)}
             onGoHome={handleGoToHome}
+            onGoEskrim={handleGoToEskrim}
             activeOrder={latestActiveOrder}
             onOpenTicketModal={() => {
               setSelectedOrderCode(null);
@@ -348,6 +349,7 @@ function AppContent() {
         /* 3. Default Cafe Landing Page (Homepage) with Active Order Integration */
         <HomePage
           onGoToMenu={handleGoToMenu}
+          onGoEskrim={handleGoToEskrim}
           onGoToCashier={handleGoToCashier}
           activeOrder={latestActiveOrder}
           onOpenTicketModal={() => {

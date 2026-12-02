@@ -18,6 +18,7 @@ const SCHEDULE_DAYS = [
 
 export const HomePage = ({
   onGoToMenu,
+  onGoEskrim,
   onGoToCashier,
   activeOrder,
   onOpenTicketModal,
@@ -132,6 +133,32 @@ export const HomePage = ({
           </div>
         </section>
 
+        {/* ─── 3b. Sorotan Gabin Ice Cream Baru ──────────────────────────── */}
+        <section id="eskrim-baru" className="home-eskrim-section" aria-labelledby="eskrim-baru-title">
+          <div className="eskrim-promo-card">
+            <div className="eskrim-promo-checker" aria-hidden="true" />
+            <span className="eskrim-baru-sticker">BARU</span>
+
+            <div className="eskrim-promo-body">
+              <h2 id="eskrim-baru-title" className="eskrim-promo-title">
+                Eskrim apit biskuit.
+              </h2>
+              <p className="eskrim-promo-sub">
+                Vanila, coklat, strawberry, cookies and cream, matcha. Rp10.000.
+              </p>
+              <div className="eskrim-promo-actions">
+                <button
+                  type="button"
+                  className="btn-hero-primary"
+                  onClick={onGoEskrim}
+                >
+                  <span>Lihat eskrim</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* ─── 4. Menu Andalan ───────────────────────────────────────────── */}
         <section id="menu-andalan" className="home-menu-section">
           <div className="home-section-header">
@@ -205,6 +232,7 @@ export const HomePage = ({
       {/* ─── 6. Footer ─────────────────────────────────────────────────── */}
       <Footer
         onGoToMenu={onGoToMenu}
+        onGoEskrim={onGoEskrim}
         onGoToCashier={onGoToCashier}
         onScrollToSection={scrollToSection}
       />

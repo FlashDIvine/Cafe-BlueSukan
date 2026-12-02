@@ -9,7 +9,7 @@ import { TableModal } from '../components/TableModal';
 import { Toast } from '../components/Toast';
 import '../styles/menu-page.css';
 
-export const MenuPage = ({ onOpenCart, onGoHome, activeOrder, onOpenTicketModal }) => {
+export const MenuPage = ({ onOpenCart, onGoHome, onGoEskrim, activeOrder, onOpenTicketModal }) => {
   const { menus, categories = [] } = useOrder();
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -85,6 +85,17 @@ export const MenuPage = ({ onOpenCart, onGoHome, activeOrder, onOpenTicketModal 
               </button>
             )}
           </div>
+
+          {onGoEskrim && (
+            <button
+              type="button"
+              className="menu-eskrim-highlight-btn"
+              onClick={onGoEskrim}
+            >
+              <span>Baru: Gabin Ice Cream, Rp10.000</span>
+              <span className="menu-eskrim-arrow" aria-hidden="true">→</span>
+            </button>
+          )}
         </section>
 
         {/* Categories Horizontal Scroll Chips */}

@@ -1,7 +1,7 @@
 import React, { memo } from 'react';
 import '../styles/footer.css';
 
-export const Footer = memo(({ onGoToMenu, onGoToCashier, onScrollToSection }) => {
+export const Footer = memo(({ onGoToMenu, onGoEskrim, onGoToCashier, onScrollToSection }) => {
   return (
     <footer className="antislop-footer">
       {/* Wavy Ribbon on Top Edge */}
@@ -34,6 +34,13 @@ export const Footer = memo(({ onGoToMenu, onGoToCashier, onScrollToSection }) =>
                 <li>
                   <button type="button" onClick={onGoToMenu}>
                     Menu
+                  </button>
+                </li>
+              )}
+              {onGoEskrim && (
+                <li>
+                  <button type="button" onClick={onGoEskrim}>
+                    Eskrim
                   </button>
                 </li>
               )}
