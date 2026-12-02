@@ -1,15 +1,72 @@
 /**
- * Helper utilities for formatting data, seating locations, and parsing URL params
+ * Helper utilities for formatting data, table IDs, and parsing URL params
  */
 
 /**
- * Standard 3 Seating Areas for BlueSukan Cafe (Model A)
+ * Standard 3 Table Areas for BlueSukan Cafe
+ */
+export const TABLE_AREAS = [
+  { code: 'IN', label: 'Indoor', desc: 'Teras Beratap' },
+  { code: 'OUT', label: 'Outdoor', desc: 'Area Terbuka' },
+  { code: 'LT2', label: 'Lt 2', desc: 'Lantai Atas' },
+];
+
+/**
+ * Legacy seating areas export (backward compatibility)
  */
 export const SEATING_AREAS = [
   { id: 'indoor', name: 'Indoor', label: 'Teras Beratap', desc: 'Teras Beratap' },
   { id: 'outdoor', name: 'Outdoor', label: 'Outdoor', desc: 'Area Terbuka' },
   { id: 'lt2', name: 'Lt 2', label: 'Lt 2', desc: 'Lantai Atas' },
 ];
+
+const VALID_AREA_CODES = new Set(['IN', 'OUT', 'LT2']);
+
+/**
+ * Build canonical table code (e.g. ('IN', 1) -> 'IN-01', ('LT2', 12) -> 'LT2-12')
+ * @param {string} areaCode
+ * @param {number|string} number
+ * @returns {string}
+ */
+export function buildTableCode(areaCode, number) {
+  const area = String(areaCode || '').trim().toUpperCase();
+  if (!VALID_AREA_CODES.has(area)) return '';
+  const num = parseInt(number, 10);
+  if (isNaN(num) || num < 1 || num > 99) return '';
+  return `${area}-${String(num).padStart(2, '0')}`;
+}
+
+/**
+ * Normalize table code from URL/input (e.g. 'in-1', 'in01', 'IN-01', 'lt2-3' -> 'IN-01' / 'LT2-03')
+ * Returns trimmed input as-is if it does not match the area-number pattern.
+ * @param {string} raw
+ * @returns {string}
+ */
+export function normalizeTableCode(raw) {
+  if (raw === null || raw === undefined) return '';
+  const str = String(raw).trim();
+  if (!str) return '';
+
+  const match = str.match(/^(IN|OUT|LT2)[-\s_]?(\d{1,2})$/i);
+  if (match) {
+    const built = buildTableCode(match[1], parseInt(match[2], 10));
+    if (built) return built;
+  }
+
+  return str;
+}
+
+/**
+ * Parse canonical or normalizable table code into { area, number } or null
+ * @param {string} code
+ * @returns {{ area: string, number: string } | null}
+ */
+export function parseTableCode(code) {
+  const normalized = normalizeTableCode(code);
+  const match = normalized.match(/^(IN|OUT|LT2)-(\d{2})$/);
+  if (!match) return null;
+  return { area: match[1], number: match[2] };
+}
 
 /**
  * Format a number to Indonesian Rupiah currency string
@@ -29,35 +86,35 @@ export function formatRupiah(amount) {
 }
 
 /**
- * Extract seating location from current URL query parameters (e.g. ?table=outdoor or ?area=indoor)
+ * Extract table ID from current URL query parameters (e.g. ?table=IN-01 or ?meja=in-1)
  * @param {string} fallback
  * @returns {string}
  */
-export function getTableFromUrl(fallback = 'Indoor') {
+export function getTableFromUrl(fallback = '') {
   if (typeof window === 'undefined') return fallback;
   const params = new URLSearchParams(window.location.search);
   const rawParam = params.get('table') || params.get('meja') || params.get('area') || params.get('lokasi');
 
   if (rawParam && rawParam.trim() !== '') {
-    const clean = rawParam.trim().toLowerCase();
-    if (clean === 'indoor') return 'Indoor';
-    if (clean === 'outdoor') return 'Outdoor';
-    if (clean === 'lt2' || clean === 'lt-2' || clean === 'lantai2' || clean === 'lantai-2') return 'Lt 2';
-    return rawParam.trim();
+    return normalizeTableCode(rawParam);
   }
   return fallback;
 }
 
 /**
- * Format location display label (smart handling for 'Indoor', 'Outdoor', 'Lt 2', or numeric table)
+ * Format location/table display label (supports IN-01, numeric, and legacy Indoor/Outdoor/Lt 2)
  * @param {string} val
  * @returns {string}
  */
 export function formatLocationDisplay(val) {
-  if (!val) return 'Teras Beratap';
-  if (typeof val === 'string' && val.toLowerCase() === 'indoor') return 'Teras Beratap';
-  if (/^\d+$/.test(val)) return `Meja ${val}`;
-  return val;
+  if (val === null || val === undefined) return 'Pilih meja';
+  const str = String(val).trim();
+  if (!str) return 'Pilih meja';
+
+  if (/^(IN|OUT|LT2)-\d+$/i.test(str)) return `Meja ${str.toUpperCase()}`;
+  if (/^\d+$/.test(str)) return `Meja ${str}`;
+  if (str.toLowerCase() === 'indoor') return 'Teras Beratap';
+  return str;
 }
 
 /**
@@ -73,5 +130,3 @@ export function formatPaidTime(dateString) {
   const minutes = String(d.getMinutes()).padStart(2, '0');
   return `Dibayar pukul ${hours}:${minutes} WIB`;
 }
-
-

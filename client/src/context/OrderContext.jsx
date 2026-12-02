@@ -5,6 +5,8 @@ import { fetchMenusApi } from '../services/api';
 
 export const OrderContext = createContext(null);
 
+const TABLE_STORAGE_KEY = 'bluesukan_table_code';
+
 export const OrderProvider = ({ children }) => {
   // Menu items state (initialized with mock data, fetches from backend)
   const [menus, setMenus] = useState(MOCK_MENUS);
@@ -76,10 +78,35 @@ export const OrderProvider = ({ children }) => {
     };
   }, []);
 
-  // Customer & Table/Seating Location state
-  const [tableNumber, setTableNumber] = useState(() => getTableFromUrl('Indoor'));
+  // Customer & Table ID state (URL ?table= -> sessionStorage -> '')
+  const [tableNumber, setTableNumber] = useState(() => {
+    const fromUrl = getTableFromUrl('');
+    if (fromUrl) return fromUrl;
+    if (typeof window !== 'undefined') {
+      try {
+        return sessionStorage.getItem(TABLE_STORAGE_KEY) || '';
+      } catch {
+        return '';
+      }
+    }
+    return '';
+  });
   const [customerName, setCustomerName] = useState('');
   const [notes, setNotes] = useState('');
+
+  // Persist tableNumber in sessionStorage
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      if (tableNumber) {
+        sessionStorage.setItem(TABLE_STORAGE_KEY, tableNumber);
+      } else {
+        sessionStorage.removeItem(TABLE_STORAGE_KEY);
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [tableNumber]);
 
   // Cart state: Array of { menuId, name, price, quantity, maxStock, subtotal }
   const [cartItems, setCartItems] = useState([]);
@@ -108,15 +135,17 @@ export const OrderProvider = ({ children }) => {
     };
   }, []);
 
-  // Listen to URL search param changes on initial load or popstate
+  // Listen to URL search param changes on popstate
   useEffect(() => {
     const handleUrlChange = () => {
-      const urlTable = getTableFromUrl(tableNumber || 'Indoor');
-      setTableNumber(urlTable);
+      const urlTable = getTableFromUrl('');
+      if (urlTable) {
+        setTableNumber(urlTable);
+      }
     };
     window.addEventListener('popstate', handleUrlChange);
     return () => window.removeEventListener('popstate', handleUrlChange);
-  }, [tableNumber]);
+  }, []);
 
   /**
    * Add item to cart or increment quantity
