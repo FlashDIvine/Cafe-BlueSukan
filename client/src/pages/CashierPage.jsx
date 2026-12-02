@@ -34,6 +34,7 @@ import { CashierOrderModal } from '../components/CashierOrderModal';
 import { MenuManagement } from '../components/MenuManagement';
 import { SalesSummaryModal } from '../components/SalesSummaryModal';
 import { QrisManagementModal } from '../components/QrisManagementModal';
+import { TableQrModal } from '../components/TableQrModal';
 import '../styles/cashier.css';
 
 export const CashierPage = () => {
@@ -47,6 +48,7 @@ export const CashierPage = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isSalesSummaryOpen, setIsSalesSummaryOpen] = useState(false);
   const [isQrisModalOpen, setIsQrisModalOpen] = useState(false);
+  const [isTableQrOpen, setIsTableQrOpen] = useState(false);
   const [showAllHistory, setShowAllHistory] = useState(false);
   const [ringToast, setRingToast] = useState(null);
 
@@ -361,6 +363,15 @@ export const CashierPage = () => {
             >
               <QrCode size={15} />
               <span>Atur QRIS</span>
+            </button>
+            <button
+              type="button"
+              className="pos-btn-action pos-btn-qris"
+              onClick={() => setIsTableQrOpen(true)}
+              title="Buat dan Cetak Stiker QR Meja"
+            >
+              <QrCode size={15} />
+              <span>QR Meja</span>
             </button>
             <button
               type="button"
@@ -715,6 +726,12 @@ export const CashierPage = () => {
           )}
         </>
       )}
+
+      {/* Generator & Cetak QR Meja Modal */}
+      <TableQrModal
+        isOpen={isTableQrOpen}
+        onClose={() => setIsTableQrOpen(false)}
+      />
     </div>
   );
 };
